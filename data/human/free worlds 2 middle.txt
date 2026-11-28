@@ -22,7 +22,7 @@ mission "FW Diplomacy 1"
 		has "event: navy occupying the south"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		event "catalytic ramscoop available"
 		event "joined the free worlds"
@@ -36,14 +36,14 @@ mission "FW Diplomacy 1"
 					has "event: fw stripped of service"
 			`	Captain <last>, sorry that we have been out of contact. We need your help once again, to assist in a diplomatic mission. Please meet up with Alondo on <planet> as soon as possible. He will give you more information.`
 				goto end
-			
+
 			label suspended
 			`	Captain <last>. Your suspension from the Free Worlds has just ended. The Senate is still not happy with what you did, and has therefore not reinstated your pay, but they have allowed you to continue working for us. Don't cause any more issues and you'll regain your pay. Please meet up with Alondo on <planet> as soon as possible. He will give you more information.`
 			label end
 			`			Sincerely,`
 			`				Jean-Jacques and Freya`
 				accept
-	
+
 	on complete
 		dialog `As you are landing, Alondo contacts you and asks you to meet him in the spaceport as soon as you have a bunk prepared for him.`
 
@@ -60,10 +60,12 @@ mission "FW Diplomacy 1B"
 		has "FW Diplomacy 1: done"
 	passengers 1
 	blocked "You do not have a bunk free for Alondo. Return here when you do."
-	reminder ""
+	reminder "Visit the <origin> spaceport as soon as you have a bunk free for Alondo."
+	"reminder name" "Assist the Free Worlds"
+
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		conversation
 			`You meet up with Alondo, who insists on not telling you anything until you are safely back aboard your own ship. Once you have brought him to his room, he says, "Here's the deal. The Senate has been secretly reaching out to other worlds, and four of them have decided to join us: Harmony, New Portland, Dancer, and New India."`
@@ -95,7 +97,7 @@ mission "FW Diplomacy 1B"
 				`	"How do we know this isn't a trap? You're willing to risk your life for this?"`
 			`	"If we can save thousands of lives from being lost in a needless battle, it's worth the risk," he says. "Now come on, the clock is ticking. We need to be safely back in Free space before your safe passage expires."`
 				accept
-	
+
 	on accept
 		event "fw safe passage starts"
 		event "fw safe passage ends" 24
@@ -116,7 +118,7 @@ mission "FW Diplomacy 1C"
 	passengers 1
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		log "Stopped on Earth with Alondo to talk to Parliament and try to head off another bloody battle. Unfortunately, they were not willing to negotiate."
 		conversation
@@ -156,7 +158,7 @@ mission "FW Diplomacy 1D"
 	passengers 1
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		conversation
 			`When you land on <origin>, Alondo says, "You should join me for this meeting. You may find it eye-opening."`
@@ -164,7 +166,7 @@ mission "FW Diplomacy 1D"
 			`	And all four of them state, without any hesitation or equivocation, that if Parliament orders them to continue to fight the Free Worlds, they will fight until all possibility of victory is gone.`
 			`	Alondo thanks them for their time and their honesty, and you return to your ship. "Well, it was worth a try. Now we just have to get home safely," he says.`
 				accept
-	
+
 	on visit
 		dialog `You land on <planet>, but realize that your escort carrying Alondo hasn't entered the system yet. Better depart and wait for it to arrive.`
 	on complete
@@ -177,7 +179,8 @@ mission "FW Southern Recon 1"
 	autosave
 	name "Reconnaissance"
 	description "Fly through <waypoints> to get a sense of the Navy's strength in those systems, then report to <destination>."
-	reminder ""
+	reminder "Visit JJ and Alondo in the <origin> spaceport to discuss next steps."
+	"reminder name" "Assist the Free Worlds"
 	source "Longjump"
 	waypoint "Rastaban"
 	waypoint "Delta Sagittarii"
@@ -187,7 +190,7 @@ mission "FW Southern Recon 1"
 		has "FW Diplomacy 1D: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		event "fw safe passage ends"
 		conversation
@@ -210,7 +213,7 @@ mission "FW Southern Recon 1B"
 	mark "Wei"
 	to offer
 		has "FW Southern Recon 1: done"
-	
+
 	on offer
 		log "It looks like the Navy has begun using some more powerful beam weapons and torpedoes. Tasked with plundering one of the electron beam weapons so Freya can get a closer look at it."
 		conversation
@@ -239,21 +242,21 @@ mission "FW Southern Recon 1B"
 							has "outfit (all): Electron Beam"
 							has "outfit (all): Electron Turret"
 					accept
-			
+
 			`	She thinks about that for a moment, then says, "The Navy has shifted most of their capital ships to the defecting systems in the south. That means that some of the systems up north will have lighter defenses. You might try Wei or Alnasl. Good luck, Captain."`
 				accept
-			
+
 			label gun
 			action
 				outfit "Electron Beam" -1
 				set "FW Southern Recon 1B: done"
 			branch end
-			
+
 			label turret
 			action
 				outfit "Electron Turret" -1
 				set "FW Southern Recon 1B (Turret): done"
-			
+
 			label end
 			`	"Oh! That's great to hear. I'll get my team to take it off your hands right away."`
 			`	You hand off the weapon to Freya's science team once they arrive. Freya tells you that she'll be waiting for you in a cafe in the spaceport after she's had a chance to look at it more closely.`
@@ -344,7 +347,8 @@ mission "FW Southern Recon 1B: Alnasl Hint 2"
 mission "FW Southern Battle 1"
 	name "Escort Battle Fleet"
 	description "Travel to <planet> to gather a fleet of experimental new warships, and escort them back to Trinket."
-	reminder ""
+	reminder "Visit Freya in the <origin> spaceport to discuss next steps."
+	"reminder name" "Assist the Free Worlds"
 	source Trinket
 	destination Zug
 	to offer
@@ -355,7 +359,7 @@ mission "FW Southern Battle 1"
 			has "FW Southern Recon 1B (Turret): done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		conversation
 			`Because this world is a tourist destination, there are innumerable fancy cafes in the spaceport. You meet up with Freya in one of the smaller ones. "Thank you for acquiring that weapon sample for us," she says. "It's typical Republic weaponry: far more efficient than anything we're able to make, and very well designed. My engineers were kind of in awe as they disassembled it."`
@@ -391,7 +395,7 @@ mission "FW Southern Battle 1B"
 		has "FW Southern Battle 1: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		event "flamethrower available" 10
 		conversation
@@ -406,7 +410,7 @@ mission "FW Southern Battle 1B"
 			label end
 			`	You thank him for his time, and meet up with the captains of the battle fleet, arranging for them to follow you back to Trinket.`
 				accept
-	
+
 	npc accompany save
 		government "Free Worlds"
 		personality timid escort
@@ -418,10 +422,10 @@ mission "FW Southern Battle 1B"
 		ship "Fury (Flamethrower)" "F.S. Beatty"
 		ship "Fury (Flamethrower)" "F.S. Mildred"
 		ship "Fury (Flamethrower)" "F.S. Clarisse"
-	
+
 	on visit
 		dialog "You have reached <planet>, but you left part of your convoy behind! Better depart and wait for them to arrive in this star system."
-	
+
 	on complete
 		dialog `You land on <planet> with the battle fleet. Time to meet up with Freya in the spaceport.`
 
@@ -445,7 +449,8 @@ event "battle for Rastaban"
 mission "FW Southern Battle 2"
 	name "Attack Rastaban"
 	description "Travel directly to the <system> system, so that you will arrive on <day> and join the battle against the Navy. Disable or destroy all Navy ships in the system."
-	reminder ""
+	reminder "Meet up with Freya in the <origin> spaceport when you are ready for the next battle."
+	"reminder name" "Prepare for Battle"
 	source Trinket
 	destination Dancer
 	clearance
@@ -454,7 +459,7 @@ mission "FW Southern Battle 2"
 	deadline 3
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		log "Preparing for another major battle with the Navy, this time in the Rastaban system, which just recently expressed an interest in joining the Free Worlds but has not been able to do so due to the Navy presence. The Free Worlds will be using a new model of warship, the Dreadnought, in this battle."
 		event "battle for Rastaban"
@@ -467,7 +472,7 @@ mission "FW Southern Battle 2"
 			`	"What's the battle plan?" you ask.`
 			`	"The fleet from Southbound Shipyards will be traveling with you," she says. "Other fleets with other commanders will be converging on Rastaban separately, at approximately the same time. So, you have no time to lose. You must travel directly to Rastaban from here, or else you will arrive too late to join in the fight. Good luck, captain."`
 				accept
-	
+
 	npc
 		government "Free Worlds"
 		personality heroic disables escort
@@ -479,7 +484,7 @@ mission "FW Southern Battle 2"
 		ship "Fury (Flamethrower)" "F.S. Beatty"
 		ship "Fury (Flamethrower)" "F.S. Mildred"
 		ship "Fury (Flamethrower)" "F.S. Clarisse"
-	
+
 	npc
 		system Rastaban
 		personality heroic uninterested staying disables
@@ -518,7 +523,7 @@ mission "FW Southern Battle 2"
 			names "free worlds capital"
 			variant
 				"Falcon" 2
-	
+
 	npc evade
 		system Rastaban
 		personality heroic uninterested staying
@@ -550,7 +555,7 @@ mission "FW Southern Battle 2"
 			names "republic small"
 			variant
 				"Gunboat (Mark II)" 2
-	
+
 	on visit
 		dialog `You've landed on <planet>, but there are still Navy ships circling overhead. You should take off and help finish them off.`
 	on complete
@@ -571,7 +576,7 @@ mission "FW Southern Battle 3"
 	waypoint "Delta Sagittarii"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		log "The Navy has been driven out of the Rastaban system. That will allow the people on Harmony, Dancer, New Portland, and New India to join the Free Worlds."
 		conversation
@@ -591,7 +596,7 @@ mission "FW Southern Battle 3"
 			`	"You think she's still alive?" you ask.`
 			`	"Certainly, and having this many Navy prisoners gives us a great bargaining chip for negotiating her freedom. Now, gather your patrol, and by the time you get back, I hope we will have arranged for her release."`
 				accept
-	
+
 	npc
 		government "Republic"
 		personality fleeing uninterested
@@ -607,7 +612,7 @@ mission "FW Southern Battle 3"
 		personality fleeing uninterested
 		system "Albaldah"
 		fleet "Large Republic" 2
-	
+
 	on visit
 		dialog phrase "generic waypoint on visit"
 	on complete
@@ -618,7 +623,8 @@ mission "FW Southern Battle 3"
 mission "FW Southern Prisoners - Release"
 	name "Return Navy Prisoners"
 	description "As a goodwill gesture, return the Navy prisoners to <destination> rather than imprisoning them on Clink. Your safe passage ends on <day>."
-	reminder ""
+	reminder "Meet up with Freya in the <origin> spaceport to discuss next steps."
+	"reminder name" "Assist the Free Worlds"
 	source Dancer
 	clearance
 	destination "New Iceland"
@@ -627,7 +633,7 @@ mission "FW Southern Prisoners - Release"
 	to fail
 		has "FW Southern Prisoners - Keep: done"
 	deadline 7
-	
+
 	on offer
 		conversation
 			`You find Freya and Alondo watching over a large hangar where several hundred Navy crew and support staff are being kept under guard. Alondo says, "I contacted the Navy admirals. They say Katya is not under their control; she is a prisoner of the Intelligence bureau, and arranging her release could take weeks. But they promised that if we return their prisoners now, they will ensure Katya's release and return her to us soon."`
@@ -644,11 +650,11 @@ mission "FW Southern Prisoners - Release"
 			`	"But if you think we should hold on to the prisoners until we receive Katya safely back," says Freya, "bring the convoy to Clink. Understand?"`
 			`	It's a serious choice facing you, with no clear right decision. You thank them for trusting you, and begin preparations to escort the prisoners.`
 				accept
-	
+
 	on accept
 		event "fw safe passage starts"
 		event "fw safe passage ends" 7
-	
+
 	npc accompany save
 		government "Escort"
 		personality timid escort
@@ -662,10 +668,10 @@ mission "FW Southern Prisoners - Release"
 		personality staying uninterested
 		system "Kaus Borealis"
 		fleet "Large Republic" 4
-	
+
 	on visit
 		dialog "You have reached <planet>, but you left part of your convoy behind! Better depart and wait for them to arrive in this star system."
-	
+
 	on complete
 		karma ++
 		log "Was given the choice of what to do with the Navy prisoners from the battle for Rastaban, and decided to parole and release them rather than imprisoning them. Hopefully that will earn some goodwill from the Navy in the future."
@@ -681,7 +687,7 @@ mission "FW Southern Prisoners - Keep"
 		has "FW Southern Battle 3: done"
 	to fail
 		has "FW Southern Prisoners - Release: done"
-	
+
 	on complete
 		karma --
 		event "fw prison on Clink"
@@ -699,7 +705,7 @@ mission "FW Southern Prisoners - Released"
 		has "FW Southern Prisoners - Release: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		conversation
 			`<origin> has become the home of a major Navy base almost overnight; the number of ships and people here is almost overwhelming. You return the prisoners, who have all taken an oath of parole to take no further part in the war against the Free Worlds. One of the four Navy admirals who you and Alondo met with earlier is here, and as you are unloading the prisoners, he says, "More volunteers for the 'Oathkeepers,' I see."`
@@ -710,7 +716,7 @@ mission "FW Southern Prisoners - Released"
 			`	"Of course. They swore a vow, after all." You suspect it's not quite that simple, but decide that questioning this admiral's word would be pointless. As you are getting ready to leave, he says, "Don't worry, we will be returning Miss Reynolds to you shortly. The ship carrying her should arrive here in a week or two."`
 			`	You hope he is telling the truth. Now, it is time to meet with Freya and Alondo and decide what should be done next.`
 				launch
-	
+
 	npc accompany save
 		government "Escort"
 		personality timid escort
@@ -724,7 +730,7 @@ mission "FW Southern Prisoners - Released"
 		personality staying uninterested
 		system "Kaus Borealis"
 		fleet "Large Republic" 4
-	
+
 	on visit
 		dialog "You have reached <planet>, but you left part of your convoy behind! Better depart and wait for them to arrive in this star system."
 	on complete
@@ -742,7 +748,7 @@ mission "FW Southern Prisoners - Kept"
 		has "FW Southern Prisoners - Keep: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		conversation
 			`You drop off the prisoners at the mines of Clink, to be held until the Navy returns Katya to you. Now, it's time to meet with Freya and Alondo and decide what should be done next.`
@@ -758,7 +764,7 @@ mission "FW Southern Break"
 	autosave
 	to offer
 		has "fw delivered prisoners"
-	
+
 	on offer
 		log "Once again there is no immediate work to be done for the Free Worlds. This would be a good time to earn some money for an upgraded ship, if possible."
 		event "fw occupying the north" 50
@@ -772,13 +778,13 @@ mission "FW Southern Break"
 					goto salary
 				`	"You're sure there's nothing else I can do to help the Free Worlds right now?"`
 			`	Alondo says, "You might hear from some other folks who could use your assistance, but as for the Council, I think it's a waiting game for us right now. Please don't think we aren't grateful for your help, Captain. All we're saying is that hopefully, for a few months at least, we'll all be able to take a break from fighting and go back to actually living our lives."`
-			
+
 			label salary
 			branch end
 				not "FW Pirates 4.1: offered"
 				not "event: fw stripped of service"
 			`	"Before you leave, Captain," Freya says. "The Senate has decided to reinstate your pay after these recent events. You should now have a salary of 2,100 credits, just like before."`
-			
+
 			label end
 			`	Alondo gives you a nod. "We'll contact you as soon as things get interesting again."`
 				decline
@@ -795,7 +801,7 @@ mission "FW Southern Break Ends"
 	to offer
 		has "event: fw occupying the north"
 		not "FW Northern 1: offered"
-	
+
 	on offer
 		conversation
 			`Soon after you land on <origin>, you receive a message from Freya: "Greetings, Captain <last>! I hope you've made good use of your time off, because we're about to be right in the thick of it once again. As soon as you're able, please come rejoin the fleet on Dancer. We have some urgent and sensitive work to do."`
@@ -820,7 +826,7 @@ mission "FW Northern 1"
 	reminder ""
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		log "Three more planets have decided to defect to the Free Worlds: Clark, New Tibet, and New Holland."
 		conversation
@@ -828,7 +834,7 @@ mission "FW Northern 1"
 			`	"Another three worlds have secretly told us they are ready to defect," says Alondo, "and this time around we want to get there before the Navy does."`
 			`	Freya says, "We need you to take Alondo, along with the ships that we've been able to muster, and fly through the <waypoints> systems, then land on <destination>. If all goes well, you will get through to <planet> before the Republic can muster reinforcements. Drive off any Republic ships you encounter along the way."`
 				accept
-	
+
 	npc
 		government "Free Worlds"
 		personality heroic escort
@@ -848,7 +854,7 @@ mission "FW Northern 1"
 		personality fleeing uninterested
 		system "Alphecca"
 		fleet "Large Republic" 2
-	
+
 	on visit
 		dialog phrase "generic waypoint on visit"
 	on complete
@@ -868,7 +874,7 @@ mission "FW Northern 2"
 		has "FW Northern 1: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		conversation
 			`You wait in the spaceport bar for a while. Your Free Worlds uniform has drawn a good deal of attention from the locals: a few of them waved to you when you came in, or gave other subtle signs of approval, but no one is sitting with you. They probably want to avoid getting into trouble with the Republic if the Free Worlds are not able to hold this planet.`
@@ -902,7 +908,7 @@ mission "FW Northern 2A"
 	reminder ""
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		conversation
 			`As soon as you land, Freya shows up at your ship with a small suitcase full of clothes. "No time to waste," she says. "Let's get going. Our first target will be <planet>, since we know for a fact that they were installing something there."`
@@ -923,7 +929,7 @@ mission "FW Northern 2B"
 	passengers 1
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		conversation
 			`As you approach the planet, Freya sits down at your ship's sensor console and begins fiddling with some settings that you didn't even know existed. She seems entirely focused, and clearly knows what she is doing. You recall being told that she is an engineer, not a politician or a military commander, which makes the fact that she has been able to step up as such a strong leader in the Council very impressive.`
@@ -945,7 +951,7 @@ mission "FW Northern 2C"
 	passengers 1
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		conversation
 			`Once again, Freya works some sort of magic with your ship's sensors and manages to locate another surveillance station. "Right in the middle of the city," she says. "We'll have to go there on foot and disable it."`
@@ -978,7 +984,7 @@ mission "FW Northern 2D"
 	passengers 1
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		conversation
 			`You spend quite a while flying back and forth above the surface of <origin>, but Freya is unable to locate any Navy signals originating from the surface. Finally she gives up. "It's an out-of-the-way planet," she says. "Any fleet coming here would pass through Alioth or Seginus first. So I guess they didn't bother to put anything here. Time to head to New Tibet and meet up with Alondo!"`
@@ -999,7 +1005,7 @@ mission "FW Northern 3"
 	passengers 1
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		log "The shipyard on Zug is still trying to ramp up Dreadnought production. So far only a few ships have been built, but Freya will be helping to speed up the process."
 		conversation
@@ -1020,7 +1026,7 @@ mission "FW Northern 3"
 			`	"I'll do what I can, if you think you're all set here," says Freya.`
 			`	"I'm fine," says Alondo, "and JJ is on Rastaban now, guarding our other flank. So you can take a break from being on the front." He heads back outside, and you and Freya get ready to visit the shipyards on <planet>.`
 				accept
-	
+
 	on visit
 		dialog `You land on <planet>, but realize that your escort carrying Freya hasn't entered the system yet. Better depart and wait for it to arrive.`
 	on complete
@@ -1052,7 +1058,7 @@ mission "FW Northern 3B"
 		has "FW Northern 3: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		conversation
 			`Freya turns out to be a whiskey drinker. By the time she has finished her first drink, she is chattering quite passionately about starship design: load balancing, stress lines, shield matrices, shipboard computers. Rather than dulling her intelligence, alcohol just seems to reduce her ability to explain things in ways a non-specialist can understand. You try to steer the conversation towards something less technical...`
@@ -1084,13 +1090,13 @@ mission "FW Northern 3B"
 				`	"For justice!"`
 			`	"May it come soon," echoes Freya. "Now, tomorrow morning the crews for these ships will be ready, and we'll need you to escort them to <planet>. I'll stay here and do my best to help manage the equipment supply chain and construction crews." She says goodnight, and wishes you a safe journey tomorrow.`
 				accept
-	
+
 	npc accompany save
 		government "Free Worlds"
 		personality timid escort
 		ship Dreadnought "F.S. Bartlett"
 		ship Dreadnought "F.S. Magnolia"
-	
+
 	on visit
 		dialog "You have reached <planet>, but without both the Dreadnoughts you were assigned to escort! Better depart and wait for them to arrive in this star system."
 
@@ -1108,7 +1114,7 @@ mission "FW Northern 4"
 	clearance
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		conversation
 			`Waiting for you on <origin> is a message from Alondo: "Hello Captain! We've got another minor crisis: a merchant fleet was supposed to bring us a shipment of medical supplies from up North, since many of our worlds are running short. But, the Republic is threatening to attack the convoy if they try to cross over into our space, so they're waiting on <planet>, just inside of the Republic's territory. Please go meet up with the fleet and bring it back to New Tibet."`
@@ -1130,12 +1136,12 @@ mission "FW Northern 4.1A"
 		"reputation: Navy (Oathkeeper)" >= 0
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		conversation
 			`You land on <origin> and meet up with the fleet you will be escorting. A few minutes later, an urgent message comes in from Alondo: "We've got a crazy situation here. Return to New Tibet immediately with the convoy. You will find a Navy Oathkeeper ship in orbit. Do not attack them, just see to it that the convoy lands safely." The Oathkeepers are Navy officers who swore not to fight the Free Worlds, so you can't help wondering what they are doing on <planet>.`
 				accept
-	
+
 	npc accompany save
 		personality escort timid
 		government Merchant
@@ -1144,10 +1150,10 @@ mission "FW Northern 4.1A"
 			cargo 4
 			variant
 				Freighter 4
-	
+
 	on visit
 		dialog "You have reached <planet>, but you left part of your convoy behind! Better depart and wait for them to arrive in this star system."
-	
+
 	npc save
 		government "Navy (Oathkeeper)"
 		personality heroic staying uninterested
@@ -1172,12 +1178,12 @@ mission "FW Northern 4.2A"
 			"reputation: Navy (Oathkeeper)" < 0
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		conversation
 			`You land on <origin> and meet up with the fleet you will be escorting. A few minutes later, an urgent message comes in from Alondo: "We've got a crazy situation here. Return to New Tibet immediately with the convoy." He provides no further information.`
 				accept
-	
+
 	npc accompany save
 		personality escort timid
 		government Merchant
@@ -1191,7 +1197,7 @@ mission "FW Northern 4.2A"
 		personality heroic
 		system Sarin
 		fleet "Small Republic"
-	
+
 	on visit
 		dialog "You have reached <planet>, but you left part of the convoy behind! Better depart and wait for them to arrive in this star system."
 
@@ -1209,7 +1215,7 @@ mission "FW Alphas 1.1"
 		has "FW Northern 4.1A: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		log "The Republic world of Poisonwood in the South has apparently been taken over by Alpha warlords. It is such a dire threat that despite the war, the Navy Oathkeepers have agreed to fight alongside the Free Worlds to liberate the planet."
 		event "alphas capture Poisonwood"
@@ -1240,7 +1246,7 @@ mission "FW Alphas 1.1"
 			`	"We have no room for error," says Danforth. "These Alphas must be eliminated, and they must not be allowed to escape. On that, at least, we can all agree."`
 			`	Alondo says, "Captain <last> will lead the attack." He beckons to two of the Free Worlds captains. "Marco, Emily, you will join them with your Falcons. Destroy any pirate ships in orbit, then land and secure the facility. Understood?" You nod, and prepare to take off for the <system> system.`
 				accept
-	
+
 	npc accompany save
 		government "Navy (Oathkeeper)"
 		personality escort heroic
@@ -1261,7 +1267,7 @@ mission "FW Alphas 1.1"
 		ship "Firebird (Plasma)" "Vengeance"
 		ship "Firebird (Missile)" "Revenant"
 		ship "Firebird" "Draugbreath"
-	
+
 	on visit
 		dialog "You have reached <planet>, but the battle is not over - you've either failed to kill one of the pirates, or left one of your ships behind in a different system."
 
@@ -1312,7 +1318,7 @@ mission "FW Alphas 1.2"
 		has "FW Northern 4.2A: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		log "The Republic world of Poisonwood in the South has apparently been taken over by Alpha warlords. Hopefully the Free Worlds will be able to liberate the planet and capture or kill the Alpha leaders."
 		event "alphas capture Poisonwood"
@@ -1336,7 +1342,7 @@ mission "FW Alphas 1.2"
 				`	"How is it possible that some of the Alphas are still alive?"`
 			`	Alondo says, "This may be a trick, but we can't afford to take that risk. The Alphas were the greatest threat humanity has ever faced. We have very few people trained in ground combat, but I've gathered some of our best and loaded them onto a fleet that will be accompanying you. Destroy any pirate ships in orbit, then land and secure the facility. Understood? And don't let any of your escorts die; they're carrying the troops you'll need for the ground battle." You nod, and prepare to take off for the <system> system.`
 				accept
-	
+
 	npc accompany save
 		government "Free Worlds"
 		personality heroic escort
@@ -1353,7 +1359,7 @@ mission "FW Alphas 1.2"
 		ship "Firebird (Plasma)" "Vengeance"
 		ship "Firebird (Missile)" "Revenant"
 		ship "Firebird" "Draugbreath"
-	
+
 	on visit
 		dialog "You have reached <planet>, but the battle is not over - you've either failed to kill one of the pirates, or left one of your ships behind in a different system."
 
@@ -1370,16 +1376,16 @@ mission "FW Alphas 1.1A"
 		has "FW Alphas 1.1: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	npc accompany save
 		government "Navy (Oathkeeper)"
 		personality escort heroic
 			confusion "elite"
 		ship "Cruiser (Mark II)" "N.S. Peacemaker"
-	
+
 	on visit
 		dialog phrase "generic arrived-without-npc dialog"
-	
+
 	on offer
 		log "With the help of the Oathkeepers, liberated Poisonwood from the Alpha invaders."
 		event "death of nguyen" 35
@@ -1411,7 +1417,7 @@ mission "FW Alphas 1.1A"
 				`	"If the Republic would just leave us alone, we wouldn't need to be enemies."`
 			`	"I know," he says. "But for now, I need to return to my fleet. Which means I'll be needing an escort out of your territory, just to make sure no one attacks me. Maybe you could take us by way of New Tibet? I'm sure Commander Nguyen would appreciate one last visit to the Buddhist monasteries there before that world becomes closed off to us completely." You agree, and he begins preparing his ship for takeoff.`
 				accept
-	
+
 	on complete
 		set "fw alphas done"
 
@@ -1423,7 +1429,7 @@ mission "FW Death of Nguyen"
 		near Sol 100
 	to offer
 		has "event: death of nguyen"
-	
+
 	on offer
 		conversation
 			`Soon after landing on <origin>, you receive an encoded message from Admiral Danforth, the leader of the Oathkeepers. "Captain <last>," he says, "I would like to thank you once again for allowing us to assist you on Poisonwood. Unfortunately, I have bad news that may concern you. Commander Nguyen, who was with you when one of the Alphas was apprehended, has been assassinated, shot in the head at point blank range. His attacker has not been found. We fear that this may be retribution for his part in the action on Poisonwood, and we urge you and your crew to be cautious. With deepest regards - Danforth."`
@@ -1441,7 +1447,7 @@ mission "FW Alphas 1.2A"
 		has "FW Alphas 1.2: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		log "Liberated Poisonwood from the Alpha invaders. Had to bombard them from orbit, and many civilians were killed in the process, but at least the planet is free again."
 		event "Poisonwood reverts to Republic"
@@ -1451,7 +1457,7 @@ mission "FW Alphas 1.2A"
 			`	The Alphas are presumably dead. So are their prisoners, and any of the locals who were unlucky enough to be close to the factory when it was destroyed. The governor of Poisonwood, unable to conceal her anger, asks you to take your troops and your ships and leave her world immediately.`
 			`	You send a message to the Council asking what you should do, and they tell you to leave the planet and join Alondo on <planet>, to help bolster the defenses there. You leave <origin> with a heavy heart, glad that the Alphas are gone but wishing things here on <origin> had ended differently.`
 				launch
-	
+
 	on complete
 		set "fw alphas done"
 
@@ -1471,7 +1477,7 @@ mission "FW Bloodsea 1"
 	reminder ""
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		conversation
 			`You report in to Alondo, who listens to your description of the battle for Poisonwood with a grim expression on his face. "It's not the end, of course," he says. "It seems like no matter how many times we win a battle against the Alphas, there are more of them out there. But I'm glad that the immediate crisis has been dealt with."`
@@ -1506,7 +1512,7 @@ mission "FW Bloodsea 1.1"
 	to fail
 		has "FW Bloodsea 1.2: done"
 	passengers 1
-	
+
 	on offer
 		log "The local leaders on the lawless world of Bloodsea have said that they will join the Free Worlds, and stop supporting piracy, in exchange for the equipment to build a more modern spaceport. However, they may just be trying to steal the construction materials; it might be simpler to just attack and conquer them."
 		conversation
@@ -1552,20 +1558,20 @@ mission "FW Bloodsea 1.1A"
 	passengers 1
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		conversation
 			`Waiting for you in the spaceport on <origin> are two Behemoth heavy freighters, which will be carrying the equipment and workers to Bloodsea. You can't help notice that nearly a third of their cargo space has been converted into extra outfit space, and both ships have a pair of Plasma Turrets mounted on them, and what looks like Torpedo Launchers as well.`
 			`	While you are on Zug, you and Alondo meet up with Freya and ask how the Dreadnought production is going. "We're nearly there," she says, "just one or two kinks left to work out. They've produced another two prototypes, but not enough to start selling them yet. I know, you're itching to pilot one of your own. Believe me, we're working as fast as possible."`
 			`	Your next stop is to pick up more workers and construction supplies on <destination>.`
 				accept
-	
+
 	npc accompany save
 		government Merchant
 		personality escort heroic
 		ship "Behemoth (Heavy)" "F.S. Bungles"
 		ship "Behemoth (Heavy)" "F.S. Humble"
-	
+
 	on visit
 		dialog "You have reached <planet>, but you left the freighters behind! Better depart and wait for them to arrive in this star system."
 
@@ -1584,21 +1590,21 @@ mission "FW Bloodsea 1.1B"
 	passengers 1
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		conversation
 			`You stop on <origin>, and wait as more supplies are loaded onto the two Behemoths you are escorting. Your final stop is <planet>. Alondo thought it likely that some pirates would try to intercept your convoy and steal its cargo, but as long as both freighters land on the planet without being captured or destroyed, you will be able to begin the construction project and thus meet the demands of the people on <planet> to convince them to join the Free Worlds.`
 				accept
-	
+
 	npc accompany save
 		government Merchant
 		personality escort heroic
 		ship "Behemoth (Heavy)" "F.S. Bungles"
 		ship "Behemoth (Heavy)" "F.S. Humble"
-	
+
 	on visit
 		dialog "You have reached <planet>, but you left the freighters behind! Better depart and wait for them to arrive in this star system."
-	
+
 	npc
 		government Pirate
 		personality plunders staying disables
@@ -1610,7 +1616,7 @@ mission "FW Bloodsea 1.1B"
 				Hawk 2
 				"Fury (Flamethrower)" 3
 				Sparrow 5
-	
+
 	on complete
 		set "fw bloodsea done"
 		event "dreadnoughts for sale"
@@ -1665,7 +1671,7 @@ mission "FW Bloodsea 1.2A"
 		has "FW Bloodsea 1.2: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		event "battle for bloodsea"
 		karma --
@@ -1678,14 +1684,14 @@ mission "FW Bloodsea 1.2A"
 			`	"I also contacted the Senate on the way here," Alondo says, "and they approved the invasion. We're much more powerful now than before, making invasion a viable option."`
 			`	"Perhaps," says JJ. "I'll provide you with some ships, but I'm not happy about this. I need to keep most of my fleet here, to defend against the Navy, but I'll select a few of the strongest ships to accompany you to Bloodsea. Make sure they make it home safe, though. We'll need every ship we can get for when the Navy attacks. Good luck, Captain."`
 				accept
-	
+
 	npc
 		government "Free Worlds"
 		personality heroic escort
 		ship "Dreadnought" "F.S. Bombastic"
 		ship "Falcon (Plasma)" "F.S. Equalizer"
 		ship "Falcon (Plasma)" "F.S. Enforcer"
-	
+
 	npc evade
 		personality heroic staying
 		government "Pirate"
@@ -1701,7 +1707,7 @@ mission "FW Bloodsea 1.2A"
 		ship "Leviathan" "Freedom"
 		ship "Manta" "Lucifer"
 		ship "Bastion (Heavy)" "Punisher"
-	
+
 	on visit
 		dialog `You've landed on <planet>, but there are still pirates defending the system. All pirates in the system must be eliminated before <planet> can be taken.`
 	on complete
@@ -1771,7 +1777,7 @@ mission "FW Albatross 1"
 	passengers 1
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		conversation
 			`Freya comes to your ship soon after you land. She is beaming, and looks more relaxed than you have seen her in months. "Southbound Shipyards is churning out Dreadnoughts now!" she says. "Still only at a rate of one a week or so, but for a ship this big that's quite impressive. And it means you can now buy one of your own, if you've got enough savings. Seriously, even if you can't afford one yet, be sure to stop by the shipyard and check them out." She is clearly very proud.`
@@ -1823,7 +1829,7 @@ mission "FW Albatross 2"
 	passengers 1
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		conversation
 			`When you meet up with JJ, he looks exhausted. "Our scouts are reporting that the Navy is building a massive base on New Iceland," he says, "just a few jumps away from here. So every day I look up at the sky and wonder if today is the day when they will invade."`
@@ -1832,7 +1838,7 @@ mission "FW Albatross 2"
 				accept
 	on visit
 		dialog `You land on <planet>, but realize that your escort carrying JJ hasn't entered the system yet. Better depart and wait for it to arrive.`
-	
+
 	npc
 		system Nunki
 		government Pirate
@@ -1853,7 +1859,7 @@ mission "FW Albatross 2A"
 	passengers 1
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		conversation
 			branch meeting
@@ -1888,14 +1894,14 @@ mission "FW Albatross 2A"
 				accept
 	on visit
 		dialog `You land on <planet>, but realize that you either haven't destroyed Ryk Bartlett's ship, the Dread, or your escort carrying JJ hasn't entered the system yet. Better depart and make sure that you've done everything you need to do to complete this mission.`
-	
+
 	npc kill
 		personality staying plunders disables heroic marked target
 		system "Orvala"
 		government "Pirate"
 		ship "Bulwark (Heavy)" "Dread"
 		dialog "You have destroyed Ryk Bartlett's ship. Hopefully now the elders on Albatross will be more inclined to bargain with the Free Worlds."
-	
+
 	npc
 		personality staying plunders disables marked
 		system "Orvala"
@@ -1933,7 +1939,7 @@ mission "FW Albatross 2B"
 	passengers 1
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		log "The people of Albatross, another anarchist world, have agreed to join the Free Worlds in gratitude for having been liberated from Ryk Bartlett, a warlord who was extorting them for protection money."
 		event "albatross joins free worlds"
@@ -1966,7 +1972,7 @@ mission "FW Rand 1"
 		has "FW Albatross 2B: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		log "Another two planets, Rand and Oblivion, have expressed an interest in joining the Free Worlds. They are rather far from the rest of Free Worlds territory, however, so JJ is worried that it would create an indefensible tactical position."
 		event "battle for zeta aquilae"
@@ -1986,7 +1992,7 @@ mission "FW Rand 1"
 			`	"You may be right," he says. "Freya, what do you think?"`
 			`	"I think we need to take this opportunity while it's available," she says. "Sorry, Captain, but I'm with JJ on this one." They both board your ship, and you get ready to travel to Zeta Aquilae.`
 				accept
-	
+
 	npc
 		government "Free Worlds"
 		personality heroic disables escort
@@ -2008,7 +2014,7 @@ mission "FW Rand 1"
 		personality heroic disables
 		system "Kochab"
 		ship "Dreadnought" "F.S. Linden"
-	
+
 	npc evade
 		government "Republic"
 		system "Zeta Aquilae"
@@ -2022,7 +2028,7 @@ mission "FW Rand 1"
 				"Lance" 8
 				"Combat Drone" 6
 				"Gunboat (Mark II)"
-	
+
 	on visit
 		dialog `You've landed on <planet>, but there are still Navy ships circling overhead. You should take off and help finish them off.`
 	on complete
@@ -2042,7 +2048,7 @@ mission "FW Rand 1B"
 		has "FW Rand 1: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		log "The Navy has invaded Rastaban and Delta Sagittarii, effectively slicing through Free Worlds territory and splitting up the Free Worlds fleet."
 		conversation
@@ -2063,7 +2069,7 @@ mission "FW Rand 1B"
 				accept
 	on visit
 		dialog `You land on <planet>, but realize that your escort carrying JJ and Freya hasn't entered the system yet. Better depart and wait for it to arrive.`
-	
+
 	npc
 		government "Free Worlds"
 		personality staying timid
@@ -2105,7 +2111,7 @@ event "battle of alioth"
 		fleet "Small Southern Pirates" 1200
 		fleet "Large Southern Pirates" 2400
 		fleet "Small Republic" 3000
-		
+
 event "end battle of alioth"
 	system Rutilicus
 		fleet "Small Southern Merchants" 600
@@ -2155,7 +2161,7 @@ mission "FW Defend New Tibet"
 		has "FW Rand 1B: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		event "end of syndicate convoys to Tarazed"
 		log "As a member of the Council, must make the deciding vote on a difficult decision. A defector from the Syndicate is claiming to have proof that the Syndicate was behind the bombings of Martini and Geminus. If that is true, the Republic may agree to make peace with the Free Worlds. But, refusing to return the defector to the Syndicate would certainly earn their enmity."
@@ -2198,25 +2204,25 @@ mission "FW Defend New Tibet"
 					goto "definitely surrender"
 				`	"I suppose you're right. Let's mount a rescue operation."`
 					goto "definitely rescue"
-			
+
 			label "definitely surrender"
 			action
 				set "fw did not rescue defector"
 			`	"Very well," says JJ. "In that case, we'll need to meet with the fleet captains and figure out how to take on the Navy. Let's meet in the spaceport bar in an hour."`
 				decline
-			
+
 			label "definitely rescue"
 			`	JJ seems very relieved at your choice. "I think that's the right choice, Captain," he says. "We can take the fleet we have here, sweep up north to avoid the thickest part of the Navy's occupying fleet, and cut over to New Tibet to question the Syndicate in person."`
 				accept
-	
+
 	on accept
 		event "battle of alioth"
-	
+
 	on enter "Alioth"
 		"reputation: Syndicate" = -1000
 		event "fw at war with Syndicate"
 		dialog "You spot the Syndicate fleet orbiting above New Tibet when you enter the system, but to your surprise they begin targeting your ship. They don't seem very interested in answering any questions about the defector."
-	
+
 	npc evade
 		government "Syndicate (Hostile)"
 		personality heroic staying
@@ -2247,7 +2253,7 @@ mission "FW Defend New Tibet"
 		ship "Finch" "Echo 2-4"
 		ship "Finch" "Echo 6-9"
 		ship "Argosy" "F.S. Nightingale"
-	
+
 	on visit
 		dialog `You've landed on <planet>, but there are still Syndicate ships circling overhead. You should take off and help finish them off.`
 	on complete
@@ -2321,7 +2327,7 @@ mission "FW Liberate Delta Sagittarii"
 		not "FW Defend New Tibet: done"
 	to accept
 		has "fw did not rescue defector"
-	
+
 	on offer
 		event "fwc southern battle"
 		conversation
@@ -2343,17 +2349,17 @@ mission "FW Liberate Delta Sagittarii"
 				goto plan
 			label yes
 			`	"Ah yes," says JJ, "an excellent piece of corporate espionage. A little shady and underhanded, of course, which is why we let the Wolf Pack handle things like that rather than doing it through official channels. But anyway, they've agreed to make an initial strike and fade attack on the Navy fleet to soften them up, before our own fleet gets there."`
-			
+
 			label plan
 			`	"That'll need to be one hell of a strike for it to make any difference," says Freya.`
 			`	"Don't worry," says JJ, "it will be. They've been itching to get into the fray for months now. Captain <last>, we'd like you to fly along with the fleet and help to mop up whatever the Wolf Pack leaves behind in the Delta Sagittarii system. Then we'll land on New Portland and figure out what our next steps are. Freya and I will ride on your ship."`
 				accept
-	
+
 	on visit
 		dialog `You've landed on <planet>, but there are still Navy ships circling overhead. You should take off and help finish them off.`
 	on complete
 		event "fwc southern liberation"
-	
+
 	npc
 		government "Free Worlds"
 		personality heroic escort
@@ -2377,7 +2383,7 @@ mission "FW Liberate Delta Sagittarii"
 			names "free worlds capital"
 			variant
 				"Dreadnought"
-	
+
 	npc evade
 		personality staying heroic
 		system "Delta Sagittarii"
@@ -2399,7 +2405,7 @@ mission "FW Liberate Delta Sagittarii"
 				"Cruiser (Mark II)"
 				"Combat Drone" 4
 				"Rainmaker (Mark II)" 2
-	
+
 	npc
 		personality staying derelict
 		system "Delta Sagittarii"
@@ -2418,7 +2424,7 @@ mission "FW Liberate Delta Sagittarii"
 			variant
 				"Cruiser (Mark II)"
 				"Frigate" 4
-	
+
 	npc
 		personality staying heroic
 		system "Rastaban"
