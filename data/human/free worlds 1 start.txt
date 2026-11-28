@@ -14,7 +14,8 @@
 mission "Liberate Kornephoros"
 	autosave
 	description "Travel with the Free Worlds militia to the <system> system and drive off the Navy fleet that is occupying the system."
-	reminder ""
+	reminder "Visit the <origin> spaceport to see if someone can talk to you about next steps following the Battle of Sabik."
+	"reminder name" "Aftermath"
 	source "Longjump"
 	destination "Deep"
 	clearance
