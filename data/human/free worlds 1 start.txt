@@ -1047,7 +1047,7 @@ mission "FW Senate 1B"
 	destination "Bourne"
 	passengers 1
 	blocked "You have reached <origin>, but you do not have a bunk free for Senator Huygens. You should return here after freeing up a bunk."
-	reminder ""
+	reminder "Return to <origin> with a bunk free for Senator Huygens."
 	to offer
 		has "FW Senate 1: done"
 	on fail
