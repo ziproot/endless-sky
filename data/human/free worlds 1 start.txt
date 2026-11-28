@@ -23,7 +23,7 @@ mission "Liberate Kornephoros"
 		has "Defend Sabik: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		event "prepare for battle of Kornephoros"
 		conversation
@@ -32,7 +32,7 @@ mission "Liberate Kornephoros"
 			choice
 				`	"She took a bit of a pounding, but I've patched her up."`
 				`	"Just fine. It'd take more than a few Carriers to destroy the <ship>."`
-			
+
 			`	"Glad to hear it," he says before returning to the crowd. "Listen! We need to press our advantage before the Republic has time to call for reinforcements. If we strike quickly, we could be able to retake Kornephoros from them. It's important to break the blockade on that system for the sake of trade with the rest of the galaxy. And on top of that, if you were not aware, Councilor Katya Reynolds was on Clink when the Navy took the system and needs to be rescued." You hear some chatter coming from the crowd as a result of this news; it seems like Katya's investigation on Clink was not public knowledge.`
 			`	"We have a large fleet of reinforcements coming in from the Rim," Tomek continues, "and a few ships here that are able to fight another battle. I need you all to take off, wait for the reinforcements to arrive, and then retake Kornephoros. If the Navy ships retreat, let them retreat. If they surrender, let them surrender. If they stay and fight, disable them if you can. Destroy them only if you must. Am I understood?"`
 			`	"Yes sir!" the captains respond in unison.`
@@ -42,12 +42,12 @@ mission "Liberate Kornephoros"
 				`	"Yes, sir. I'll move out immediately."`
 					accept
 				`	"I wish it hadn't come to this."`
-			
+
 			`	"We all do," he says. "No one wanted this. Not us, certainly not the Navy. But if they attack us to take our freedom, we must defend ourselves in order to keep it. Understood?"`
 			choice
 				`	"Yes, sir. I'll prepare my ship for another battle."`
 					accept
-	
+
 	npc
 		government "Free Worlds"
 		personality heroic disables
@@ -120,7 +120,7 @@ mission "Liberate Kornephoros"
 				"Gunboat" 2
 				"Frigate"
 				"Rainmaker"
-	
+
 	on visit
 		dialog `There are still Navy ships patrolling overhead. Staying on <planet> while your allies are dying in orbit would be a very bad idea.`
 	on complete
@@ -134,13 +134,13 @@ mission "Liberate Kornephoros"
 				`	"Very quiet. They haven't given us any trouble."`
 				`	"The battle was brutal. I hope we don't have to keep doing that."`
 					goto brutal
-			
+
 			`	"Glad to hear it," he says.`
 				goto speech
-			
+
 			label brutal
 			`	"I hope so too," he says. "Maybe we can make a start in that direction right now."`
-			
+
 			label speech
 			`	Tomek climbs up onto the hull of a nearby ship and addresses the prisoners. "Hello," he says. A few of the Navy officers respond, warily. "My name is Tomek Voigt. Our militia is very loosely organized, but I'm the one in charge of organizing it." That gets a few laughs from the Free Worlds guards. "As such, I am responsible for deciding your fate."`
 			`	At that, a hush falls over the crowd. "The Council has decided," he continues, "that any of you who gives us your parole, swearing to take no further part in fighting the Free Worlds, will be returned to Republic space. You will give us your word of honor that you will either seek reassignment in another part of the galaxy, or resign your commission."`
@@ -161,7 +161,7 @@ event "prepare for battle of Kornephoros"
 mission "FW Prisoner Parole"
 	name "Prisoner Parole"
 	description "Escort a fleet of transports carrying prisoners of war to <planet>. The temporary ceasefire will end on <date>."
-	reminder ""
+	reminder "Visit Tomek in the <origin> spaceport to assist in returning paroled prisoners to Republic space."
 	source "Deep"
 	destination "New Tibet"
 	deadline 7
@@ -169,7 +169,7 @@ mission "FW Prisoner Parole"
 		has "Liberate Kornephoros: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		"reputation: Republic" = 1
 		event "temporary ceasefire"
@@ -182,21 +182,21 @@ mission "FW Prisoner Parole"
 				`	"What should we do if they attack us?"`
 				`	"What will be done with the soldiers who didn't swear the oath?"`
 					goto oath
-			
+
 			`	"If you can, return here without engaging them. No point in losing more lives. Besides, the Navy are honorable and will respect the ceasefire, I have no doubt about that. Only if you linger will things become difficult for you. Now get going. Time is limited."`
 				accept
-			
+
 			label oath
 			`	"They will be transported to a penal facility on Bourne and cared for well, and if at any point they change their minds, they will be allowed to leave. Now get going. Time is limited."`
 				accept
-	
+
 	npc accompany save
 		government "Free Worlds"
 		personality timid escort
 		ship "Falcon (Prisoner Transport)" "F.S. Starry Warrior"
 		ship "Blackbird (Prisoner Transport)" "Flight of Fancy"
 		ship "Blackbird (Prisoner Transport)" "Southern Luxury"
-	
+
 	on visit
 		dialog `You have reached <planet>, but you left part of your convoy behind! Better depart and wait for them to arrive in this star system.`
 	on complete
@@ -214,17 +214,17 @@ mission "FW Prisoner Parole 2"
 		has "FW Prisoner Parole: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	npc accompany save
 		government "Free Worlds"
 		personality timid escort
 		ship "Falcon (Prisoner Transport)" "F.S. Starry Warrior"
 		ship "Blackbird (Prisoner Transport)" "Flight of Fancy"
 		ship "Blackbird (Prisoner Transport)" "Southern Luxury"
-	
+
 	on visit
 		dialog `You have reached <planet>, but you left part of your convoy behind! Better depart and wait for them to arrive in this star system.`
-	
+
 	on complete
 		"reputation: Republic" <?= -1000
 		event "oathkeepers founded" 50
@@ -236,10 +236,10 @@ mission "FW Prisoner Parole 2"
 				`	"So, what do we do now?"`
 					goto next
 				`	"I wish we'd known that a few days earlier. We could have arranged a prisoner exchange."`
-			
+
 			`	"I know," he says. "That's what a lot of our people are saying now. But what we did, a pure good-faith gesture with nothing demanded in return - we may come to be glad of that. My hope was to set a precedent, to shape the character of whatever conflict comes out of this, and I still think that was the right thing to do."`
 			`	"So, what do we do now?" you ask.`
-			
+
 			label next
 			`	"The Navy has had two crushing defeats," he says. "They will be hesitant to attack again until their numbers are much stronger. That gives us some time for diplomacy, to strengthen our position, and to look for allies, or at least sympathizers. Which is where you come in. I'm going to ask you to transport Alondo for a set of diplomatic missions. Meet us in the spaceport when you are ready."`
 
@@ -273,12 +273,13 @@ mission "FW Syndicate Diplomacy 1"
 		attributes "dirt belt"
 	passengers 1
 	blocked `Alondo contacts you and says, "Captain, you're going to need a bunk free for me. Do you have space?" You do not, so you should complete or abort another mission to make room for him, then return here.`
-	reminder ""
+	reminder "Visit Alondo in the <origin> spaceport with a bunk free so you can transport him as part of a set of diplomatic missions."
+	"reminder name" "Diplomacy"
 	to offer
 		has "FW Prisoner Parole 2: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		conversation
 			`You meet Tomek and Alondo in the spaceport. "We've decided that now would be a good time for diplomatic missions," says Alondo. "We've proven that we are a force to reckon with, but also that we are open to working for peace. We'll start with the Syndicate, as a relationship with them would be a significant advantage for us."`
@@ -286,13 +287,13 @@ mission "FW Syndicate Diplomacy 1"
 				`	"Do you think they will fight on our side?"`
 				`	"Wait, isn't the Syndicate an evil megacorporation?"`
 					goto evil
-			
+
 			`	"Certainly not," says Alondo. "Unlike us, the Syndicate has few grievances with the Republic. While the Navy does not patrol the Core, the Syndicate funds their own private security for the region. I don't see what they'd gain from joining the fight on our side. But they are very interested in maximizing their profits, so I pray we can arrange to purchase ship materials from them. And if nothing else, I pray they at least will promise not to hire out their security forces as mercenaries to the Republic."`
 				goto time
-			
+
 			label evil
 			`	"Well, they do have a long record of environmental and human rights violations. But they are also the single largest employer in the galaxy, and a main reason for the stability the Republic has enjoyed for the last few centuries. The Syndicate is also not a monolith. There are at least some good people within the Syndicate. I... used to know one," Alondo says with some apprehension. "So, I wouldn't call the Syndicate 'evil.' It's more complicated than that."`
-			
+
 			label time
 			`	"Reaching Syndicate space could be difficult once the Navy has time to regroup," says Tomek. "This may be the last window of opportunity we get for a while to meet with them in person."`
 			`	"I have plenty of contacts in the Dirt Belt," says Alondo, "so if a planet won't let us land, we can just hail them and I should be able to negotiate with them. In fact, I'm hoping that a side effect of this trip will be to judge how much sympathy we have in the surrounding systems."`
@@ -302,19 +303,19 @@ mission "FW Syndicate Diplomacy 1"
 				`	"Why meet in person? How do we know this isn't a trap?"`
 				`	"What should we do if we encounter Navy ships?"`
 					goto navy
-			
+
 			`	"While data moves through the hyperspace network faster than ships, having any substantial back and forth would take longer than if we simply showed up in person. The Syndicate is also often driven by greed, and we're worth more as customers of the Syndicate than as prisoners of the Republic. If nothing else, showing up in person is a sign of good faith. It puts our trust in the Syndicate, trust that they'd be unlikely to betray given the risk they'd see us taking simply to meet with them."`
 			choice
 				`	"I hope you're right! Let's get going."`
 					accept
-			
+
 			label navy
 			`	"I would suggest evading them," Alondo says. "From a diplomatic perspective, I'd rather let them live, but Tomek might think otherwise."`
 			`	"No," Tomek responds. "I agree. Just as you say there are good people within the Syndicate, there are good people within the Navy as well. It's one thing to fight during a battle, but we're not looking to invade Republic territory, only pass through it. Save your energy and only defend yourself if you must."`
 			choice
 				`	"Okay. Let's get going!"`
 					accept
-	
+
 	on visit
 		dialog `You land on <planet>, but realize that your escort carrying Alondo hasn't entered the system yet. Better depart and wait for it to arrive.`
 
@@ -333,7 +334,7 @@ mission "FW Syndicate Diplomacy 1B"
 		has "FW Syndicate Diplomacy 1: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		set "met remington"
 		log "Visited the Syndicate and worked out a deal where they promised to stay neutral. They are expecting to profit from selling weapons to both sides in this war. Also discovered that Katya is in the Republic's custody and is accused of terrorist activity."
@@ -350,16 +351,16 @@ mission "FW Syndicate Diplomacy 1B"
 				`	(Let Alondo handle this.)`
 				`	(Try to explain what Katya was doing in that system.)`
 					goto explain
-			
+
 			`	Alondo has turned very pale, but finally he says, "They have not announced this publicly."`
 			`	"No," says Lopez, "they have only shared it with certain... trusted friends of the Republic."`
 			`	Alondo says, "They haven't announced anything because they know she was innocent. She was hunting the terrorists, not helping them."`
 				goto ijs
-			
+
 			label explain
 			`	"She was there trying to find the terrorists. She wasn't one of them," you say.`
 			`	Alondo side eyes you, looking very pale.`
-			
+
 			label ijs
 			`	"That may be true," says a third man, Badenoch. "I am willing to believe you were hunting the terrorists, because I am aware through my own sources that the Free Worlds secured the services of a certain Ijs Springborn, whose skills would be well suited to such a hunt. And who might not be in as safe a position today if you had not given him a reason to leave this sector of space, where he is... universally despised. Regardless, we cannot sell supplies to enemies of the Republic."`
 			`	"Piracy is on the rise in the Dirt Belt," says Alondo. "And I know you have customers there. Such as the Tarazed Corporation. If we can count you among our friends, we could ensure that your convoys reach Tarazed unmolested."`
@@ -372,10 +373,10 @@ mission "FW Syndicate Diplomacy 1B"
 				`	(Stand in Remington's way.)`
 					goto stand
 				`	(Don't engage.)`
-			
+
 			`	Remington stops a few paces past you as Alondo boards your ship. Remington shakes his head before looking back to you. "I guess a guy can't talk to an old friend."`
 				goto remington
-			
+
 			label stand
 			`	You take a step into Remington's path as Alondo boards your ship. Remington stops face-to-face with you. "What, a guy can't talk to an old friend?" he says while looking over your shoulder.`
 			label remington
@@ -383,13 +384,13 @@ mission "FW Syndicate Diplomacy 1B"
 				`	"He's clearly not interested."`
 					goto interested
 				`	"You know Alondo?"`
-			
+
 			`	"More than most," Remington says with a chuckle. "He was never one to show gratitude for gifts. I hope you enjoy the new toys in those shipments I just secured more than he does."`
 				goto alondo
-			
+
 			label interested
 			`	"As if that's ever stopped me before," Remington says with a chuckle. "He was never one to show gratitude for gifts. I hope you enjoy the new toys in those shipments I just secured more than he does."`
-			
+
 			label alondo
 			`	"What new toys?" you ask.`
 			`	"You'll see," he says, turning back to the spaceport and leaving you.`
@@ -401,25 +402,25 @@ mission "FW Syndicate Diplomacy 1B"
 					goto that
 				`	"What do we do about Katya?"`
 					goto katya
-			
+
 			label that
 			`	"Samuel and I have... a history. One I'd rather not discuss," Alondo responds. "Anyway, we must continue with our mission. Time for us to make a visit to Tarazed. Let's get going."`
 				accept
-			
+
 			label well
 			`	"They did. Although it feels like it was almost too easy. Support from Samuel isn't too unexpected, but I'd have expected the others to fight him over squeezing us a bit more." Alondo pauses for a moment. "Anyway, we must continue with our mission. Time for us to make a visit to Tarazed."`
 				accept
-			
+
 			label katya
 			`	"I'll have to talk that over with the Council when we get back. But if she is a prisoner of the Intelligence Bureau, there is no way we can rescue her. Her only hope is that they will recognize her innocence. For now, we must continue with our mission. Time for us to make a visit to Tarazed."`
 				accept
-	
+
 	npc
 		government "Republic"
 		personality heroic
 		system "Sol"
 		fleet "Small Republic" 3
-	
+
 	on visit
 		dialog `You land on <planet>, but realize that your escort carrying Alondo hasn't entered the system yet. Better depart and wait for it to arrive.`
 
@@ -438,7 +439,7 @@ mission "FW Syndicate Diplomacy 1C"
 		has "FW Syndicate Diplomacy 1B: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		event "Tarazed neutrality" 0
 		log "The extra Syndicate supplies have begun arriving at Tarazed, and they include weaponry and outfits not normally shipped to the South. Spoke with Emily Lane, the CEO of the Tarazed Corporation. She is suspicious of this supposed gesture of good will from the Syndicate, and suggests remaining vigilant of the Syndicate's actions."
@@ -460,18 +461,18 @@ mission "FW Syndicate Diplomacy 1C"
 			`	They continue talking for a while, and you leave well convinced that Tarazed is willing to support you and that the best way they can do that for now is by remaining neutral. There were questions raised about the intentions of the Syndicate, though.`
 			`	"Now," says Alondo, "I'd like to make one more diplomatic visit. The planet <planet> has insisted on remaining loyal to the Republic, even though they are deep inside our space. I'd like to meet with their leaders and see if they will reconsider joining us."`
 				accept
-	
+
 	npc
 		government "Republic"
 		personality heroic
 		system "Rutilicus"
 		fleet "Small Republic" 3
-	
+
 	on visit
 		dialog `You land on <planet>, but realize that your escort carrying Alondo hasn't entered the system yet. Better depart and wait for it to arrive.`
-	
-	
-	
+
+
+
 mission "FW Syndicate Diplomacy 1D"
 	landing
 	name "Return to <planet>"
@@ -483,7 +484,7 @@ mission "FW Syndicate Diplomacy 1D"
 		has "FW Syndicate Diplomacy 1C: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		log "Tried to convince Poisonwood, a world adjacent to Free Worlds territory, to switch sides. But, they are fiercely loyal to the Republic because the Navy freed them from being dominated by Alpha warlords decades ago."
 		conversation
@@ -508,50 +509,50 @@ mission "FW Syndicate Diplomacy 1D"
 							"combat rating" >= 22026
 							"armament deterrence" >= 10
 					goto me
-			
+
 			`	She laughs. "A typical Free Worlds answer. I will confess, I am none too fond of Parliament, ordering the Navy to spend its time up in the paradise sector assisting snobby rich pilots who've run out of fuel instead of down here defending against the very real threats that lurk on the pirate worlds."`
 				goto threat
-			
+
 			label corporations
 			`	"Since there is only one corporation in the galaxy that fits that description," she says, "I assume you are talking about the Syndicate. Any human organization can take on a life of its own, and act in ways that any of its individual members would consider immoral. That is a danger the Syndicate does face. but I find myself more concerned with certain threats that are closer to home."`
 				goto threat
-			
+
 			label alphas
 			`	She seems surprised. "Not many in your generation would say that," she says. "Even here on Poisonwood, where we ought to know better, many of those who were born after the days of slavery think the Alphas are no more than a myth, a story that Parliament uses to justify maintaining such a large Navy."`
 			`	Alondo looks concerned. "I've heard the stories from the liberation of Poisonwood," he says, "but there was never any evidence. No photos, none of them captured. I thought it was just hype."`
 				goto story
-			
+
 			label anarchy
 			`	She laughs. "Thugs. Children with no hope for the future. Petty criminals. The pirates are poorly organized, and their glory days are long past. But you are right, in a way, because those lawless worlds provide a hiding place for the few individuals who actually are a danger to our species. And that is the threat that weighs most heavily on my mind."`
 				goto threat
-			
+
 			label aliens
 			`	She laughs. "You must watch far too many videos. The most powerful species in this galaxy are also the most peace-loving. Trust me, I should know. Here on the edge of human space, we receive... visitors, on occasion. They do not interfere in human events, but they came seeking information on a threat that concerns us both."`
 				goto threat
-			
+
 			label me
 			`	She frowns. "That's in rather poor taste, don't you think? You certainly do have a certain... reputation, I'll admit. You might be the greatest threat the Republic faces today, but humanity? The threat I worry about is far greater than any single captain, no matter how powerful their fleet is."`
-			
+
 			label threat
 			`	"What sort of threat?" you ask.`
-			
+
 			label story
 			`	"Our world was enslaved for nearly a decade," she says. "Most of my childhood. We had been little more than an anarchist colony ourselves before that, though, so the Republic did nothing to aid us. Until the Disappearance."`
 			choice
 				`	"What was the Disappearance?"`
-			
+
 			`	"I was a teenage slave working in the factories at the time," she says. "Exactly the wrong age, as it turned out. One day the overseers informed us that all the eighteen-year-old girls had to have mandatory 'health checkups' that day. I won't describe what the 'checkup' involved, but it was bewildering and unpleasant. And nearly all those girls disappeared, that day. They never returned from the 'checkups.' Only a few of us were left behind. Most of the leftovers were girls who had been unlucky enough to already be pregnant at that age. Or lucky, as it turned out. But I didn't understand why they didn't take me."`
 			`	Alondo seems very disturbed by the story. "They were selling girls into prostitution?" he says.`
 			`	"That's what we assumed," she says, "but there were dozens of girls like me who were not taken, even though we were not pregnant. It didn't make sense. Anyway, somehow news of that event got off-world and not long after, the Navy came in massive numbers, destroyed the slaver fleets and liberated our planet. In the process, they tried to invade an underground facility up in the mountains, which is where they thought the girls were being kept. But the facility was rigged to self-destruct, and they never found out what had been going on inside the facility. No one inside it survived."`
 			choice
 				`	"Did you ever find out why they let you go?"`
-			
+
 			`	"My parents said it was because I was so willful and stubborn, too hard to control," she says. "But years later, we began to discover that all of us who were passed over had one thing in common. We were all infertile. Had been already, the day of the Disappearance. Which means that either a bunch of pirates had suddenly decided they wanted to leave behind their lives of crime and settle down and raise families... or those girls were being used as incubators."`
 			`	Alondo says, "I hear that was common during the Alpha wars. Alpha genetics were so unstable, they needed hundreds of test subjects to produce a handful of viable Alpha babies. Those were evil days."`
 			`	"Days that may yet return," she says. "Somewhere, maybe even nearby on Bloodsea or Greenrock or Albatross, the remnants of the Alphas may still be hiding. Creatures bred to be strong and clever and able to kill without a hint of remorse. And now that this sector of space is yours, the duty of defending against them becomes yours, as well. That is why I agreed to talk with you: to warn you of that reality."`
 			`	You and Alondo return to your ship with one more thing for the fledgling Free Worlds to worry about. "I guess now we should return to <planet> and report to the Council," he says.`
 				accept
-	
+
 	on visit
 		dialog `You land on <planet>, but realize that your escort carrying Alondo hasn't entered the system yet. Better depart and wait for it to arrive.`
 	on complete
@@ -582,7 +583,7 @@ mission "FW Syndicate Diplomacy 1D"
 			`	"Why have they not announced it publicly?" asks Tomek.`
 			`	"I suspect it's because they know she is innocent," says Alondo. "They say it is impossible to tell a lie to the Questioners, and in this case that will work in her favor."`
 			`	After further discussion, the Council eventually dismisses you as they move on to other topics that don't directly concern you.`
-			`	A while later, after the Council meeting is adjourned, Tomek approaches you and says, "Meet me in the spaceport when you are ready for your next assignment. Also," he gives you <payment>, "the Council has approved a bonus for you. Excellent work, Captain."`
+			`	A while later, after the Council meeting is adjourned, Tomek approaches you and says, "Meet me in the spaceport when you are ready for your next assignment. Be sure to have ten tons of cargo space free. Also," he gives you <payment>, "the Council has approved a bonus for you. Excellent work, Captain."`
 
 
 
@@ -594,12 +595,13 @@ mission "FW Hope Recon 1"
 	destination "Hope"
 	cargo "sensors" 10
 	blocked `Freya contacts you and says, "<first>, you're going to need ten tons of cargo space for this next mission." You should return here after freeing up <capacity>.`
-	reminder ""
+	reminder "Visit Tomek at the <origin> spaceport for your next assignment. You will need ten tons of cargo space."
+	"reminder name" "Assist the Free Worlds"
 	to offer
 		has "FW Syndicate Diplomacy 1D: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		conversation
 			`You meet up with Tomek and Freya, who are looking over a map of the nearby systems. "This is a choke point," says Freya, pointing to the Wei system. "Any attack on us will come either through Wei or Lesath, and Wei is much more likely. And that also means that if we can monitor what is happening there, we will have advance warning of any attack."`
@@ -608,7 +610,7 @@ mission "FW Hope Recon 1"
 			choice
 				`	"No, sounds good."`
 					accept
-	
+
 	on visit
 		dialog phrase "generic cargo on visit"
 
@@ -631,14 +633,14 @@ ship "Gunboat" "Gunboat (Bunks)"
 	outfits
 		"Heavy Laser" 2
 		"Heavy Laser Turret"
-		
+
 		"Bunk Room"
 		"RT-I Radiothermal"
 		"LP036a Battery Pack"
 		"LP072a Battery Pack"
 		"D14-RN Shield Generator"
 		"Small Radar Jammer"
-		
+
 		"X3700 Ion Thruster"
 		"X2200 Ion Steering"
 		"Hyperdrive"
@@ -653,7 +655,7 @@ mission "FW Hope Recon 1C"
 		has "FW Hope Recon 1: done"
 	to fail
 		has "FW Hope Recon 1B: done"
-	
+
 	on offer
 		"reputation: Republic (Friendly)" >?= 0
 		log "Planted some sensors on the abandoned world of Hope, as an early warning system for Navy raids on Free Worlds space. The Navy appears to be doing something on this world as well."
@@ -663,7 +665,7 @@ mission "FW Hope Recon 1C"
 				`	(Of course!)`
 				`	(No, sounds risky.)`
 					decline
-			
+
 			action
 				set "fw caught navy planting sensors"
 			`	You approach the location, flying low to avoid detection, and come upon a Navy Gunboat, landed on the planet. Some distance away from the ship, several figures in thick snowsuits are setting up some sort of equipment with lots of antennae. It seems that the Navy had the same idea as Freya, of using this world as a listening post. Your sensors show that the Gunboat is powered down.`
@@ -676,16 +678,16 @@ mission "FW Hope Recon 1C"
 					goto steal
 				`	(Accept the crew's surrender.)`
 					goto accept
-			
+
 			label destroy
 			`	It turns out you made the right choice: someone is indeed onboard the Gunboat still, because the moment you open fire it raises shields and starts powering up its engines and weapons. But, your initial shots must have damaged some critical systems, because it only manages to fire a few shots at you and to lift off about thirty meters into the air before crashing back down onto the ice and exploding. You quickly pick off the landing crew as well; they have no place to hide on the broad, flat glacial expanse.`
 			`	Your own mission is complete, so it's time to return to <planet> and report to Freya.`
 				decline
-			
+
 			label steal
 			`	The landing crew has absolutely nowhere to hide in this glacial field; you pick them off easily. There is no response from the ship, so you land beside it and prepare to board it. But, the moment you open your hatch, the other ship roars to life, powering up its engines and beating a hasty retreat while firing a few parting shots at you from its turret. You fire up your own engines and pursue it...`
 				launch
-			
+
 			label accept
 			action
 				karma ++
@@ -697,14 +699,14 @@ mission "FW Hope Recon 1C"
 			`	The Navy soldiers exchange looks, apparently surprised, but they recover quickly. One of them snaps to attention and salutes you. You return the salute, and then, realizing their captain can't see you, flash your ship's external lights in acknowledgment. The <npc>'s crew fall into formation, march back to their ship, fire up their engines, and take off. Their weapon systems remain unarmed and inactive, as far as your sensors can tell.`
 			`	Your mission on this planet done, you launch into space too, monitoring the Navy ship.`
 				launch
-	
+
 	npc
 		government "Republic (Friendly)"
 		personality fleeing uninterested timid
 		ship "Gunboat (Bunks)" "R.N.S. Susquehanna"
-	
-	
-	
+
+
+
 mission "FW Hope Recon 1D"
 	landing
 	name "Destroy Sensors"
@@ -713,7 +715,7 @@ mission "FW Hope Recon 1D"
 	destination "Hope"
 	to offer
 		has "FW Hope Recon 1B: done"
-	
+
 	on offer
 		conversation
 			branch caught
@@ -729,10 +731,10 @@ mission "FW Hope Recon 1D"
 				`	"Makes sense to me."`
 				`	"Well, I'd rather not give them any advantage, no matter how slight."`
 					goto attack
-			
+
 			`	"Good," says Freya, "because I've got a much more interesting job for you to do next. The people at Kraz Cybernetics have a new toy they want to test out, and I volunteered you to help out. They're waiting for you on Rust, in the Kraz system."`
 				decline
-			
+
 			label attack
 			`	"It's up to you," says Tomek. "If you want to go back there, you can. But it'll just create more ill will, without gaining us any tactical advantage."`
 			`	"Also," says Freya, "I've got a much more interesting mission for you. The people at Kraz Cybernetics have a new toy they want to test out, and I volunteered you to help out. They're waiting for you on Rust, in the Kraz system."`
@@ -740,16 +742,16 @@ mission "FW Hope Recon 1D"
 				`	"Sorry, but I hate leaving a job unfinished. I want to destroy those sensors."`
 				`	"Okay, you've convinced me."`
 					decline
-			
+
 			`	"Fine," says Freya, "but report to Rust when you're done. And try not to get yourself killed." She's clearly disappointed in you.`
 				accept
-	
+
 	npc
 		government "Republic"
 		personality staying
 		system "Wei"
 		fleet "Large Republic"
-	
+
 	on complete
 		log "Destroyed some Navy sensor installations on Hope, but it will likely be only a matter of days before they replace them."
 		conversation
@@ -781,7 +783,7 @@ mission "FW Plasma Testing 1B"
 		has "FW Plasma Testing 1: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		log "People" "Edward Tivrusky" `Barmy Edward is the Chief Offensive Engineer at Kraz Cybernetics, known for his inventive and sometimes impractical weapon designs. Supposedly, his engineers gave him the "Barmy" sobriquet after an incident where an experimental epoxy cannon he was working on exploded and glued him to the ceiling.`
 		conversation
@@ -791,17 +793,17 @@ mission "FW Plasma Testing 1B"
 				`	"Pleased to meet you, too, sir."`
 				`	"Same here."`
 					goto same
-			
+
 			`	"Don't call me 'sir,'" he says. "I'm not wearing a suit."`
 			`	"Sorry," you say. "It's just all these militia habits I'm learning."`
 				goto explain
-			
+
 			label same
 			`	"I've heard good things about your work," he says. "Assisting the Free Worlds and all. Not that I'm big on politics, but I do like blowing things up."`
 			choice
 				`	"Me too."`
 				`	"Well, we try to only blow things up when strictly necessary."`
-			
+
 			label explain
 			`	"Of course," he says. "Anyway, I bet you're wondering what new toys we're going to let you play with." You nod. He says, "We've been trying to come up with a weapon for our capital ships, something that's a match for one of the Navy's Heavy Laser Turrets. Something more elegant than those awful Quad Blaster Turrets the Syndicate makes. So I thought, why not take the biggest thing we've got, and then mount a pair of them on a turret?" He beckons for you to follow, and leads you through a door and into a hangar.`
 			scene "outfit/plasma turret"
@@ -812,17 +814,17 @@ mission "FW Plasma Testing 1B"
 					goto want
 				`	"That's the ugliest turret I've ever seen."`
 					goto ugly
-			
+
 			`	"Kind of mesmerizing, huh?" he says.`
 				goto plan
-			
+
 			label want
 			`	"Well, you'll have to wait a month or two for us to work out the kinks," he says.`
 				goto plan
-			
+
 			label ugly
 			`	"If you're looking for pretty," he says, "go buy one of those wussy guns that Lovelace Labs churn out. We don't do pretty here."`
-			
+
 			label plan
 			`	"So, where do I come in?" you ask.`
 			`	"Well, the Council says no testing against the Navy... yet. No point in provoking a fight just to try out an untested weapon. So I asked them what other target they could suggest, and they mentioned this pirate ship by the name of Red Nile that's been haunting the <marks> system, sniping on merchants that take a wrong turn and end up there."`
@@ -831,10 +833,10 @@ mission "FW Plasma Testing 1B"
 				`	"You bet!"`
 					accept
 				`	"What sort of ship is the Red Nile?"`
-			
+
 			`	"One of those antiques from Betelgeuse," he says. "Shouldn't give you any bother. Meet us back here when you're done."`
 				accept
-	
+
 	npc accompany save
 		government "Free Worlds"
 		personality heroic escort
@@ -847,7 +849,7 @@ mission "FW Plasma Testing 1B"
 		on kill
 			unmark "Ildaria"
 			dialog `The <npc> has been eliminated. Time to return to <destination> and report to Barmy Edward.`
-	
+
 	on visit
 		dialog `You have returned to <planet>, but your mission is not complete - either the Red Nile is not destroyed, or you have left the Walloping Window-Blind behind.`
 	on complete
@@ -861,26 +863,26 @@ mission "FW Plasma Testing 1B"
 				`	"Very impressive. I want a few of those on my own ship."`
 				`	"Well, I was a bit worried about the ship overheating, but otherwise they work well."`
 					goto overheat
-			
+
 			`	"Yes," he said, "the team sent me some videos of the battle. First-rate carnage. I was very pleased. Any weak spots you noticed?"`
 				goto improve
-			
+
 			label overheat
 			`	"Yes, it will require a lot of cooling," he says. "Any other weak spots?"`
-			
+
 			label improve
 			choice
 				`	"It seems like the only way to fit a gun this big into most ships is by leaving half the hardpoints empty. It's a bit impractical."`
 				`	"It worked well against a large ship, but I wonder how well the turrets could track fighters."`
 					goto fighters
-			
+
 			label hardpoints
 			`	"It's true," he says, "most ships are designed expecting to be equipped with a larger number of smaller guns. But we think this might open up some interesting new directions in ship design.`
 				goto next
-			
+
 			label fighters
 			`	"I guess we'll need to test it to find out," he says, "but our main goal was to have a weapon that could do serious damage to a Cruiser. Right now the Navy's heaviest ships have ours severely outgunned.`
-			
+
 			label next
 			`	"This is to thank you for your help." Barmy hands you <payment>. "To help you pay for your first Plasma Turret once we've got them on the market," he says.`
 			`	"When do you think that will be?" you ask.`
@@ -911,14 +913,14 @@ mission "FW Supply Convoy 1"
 	autosave
 	name "Escort Supply Convoy"
 	description "Escort this convoy carrying equipment from Kraz Cybernetics to the militia base on <destination>."
-	reminder ""
+	reminder "Meet up with a supply convoy at the <origin> spaceport to escort them to the front."
 	source "Rust"
 	destination "Longjump"
 	to offer
 		has "FW Plasma Testing 1B: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		conversation
 			`In the spaceport, you meet up with a woman wearing a militia uniform and carrying a clipboard. "Are you Captain <last>?" she asks. You nod. "We have a large shipment of weapons and equipment that needs to go to the militia base on <planet>. Your job is to make sure none of these ships get... lost in transit." She points to a large landing pad where you count ten Star Barges lined up next to each other.`
@@ -928,18 +930,18 @@ mission "FW Supply Convoy 1"
 					goto cattle
 				`	"No problem. I'll see to it that they arrive safely."`
 					accept
-			
+
 			`	"It would be, except that our Free Worlds military presence has nearly, though not entirely, eliminated piracy in the Rim. So while we still need an escort, we're saving a lot of money on crew salaries by using ships that can be piloted by one person."`
 			choice
 				`	"Okay, I hope you're right!"`
 					accept
-			
+
 			label cattle
 			`	She grins. "Yes, I know it's not terribly glamorous work, and keeping track of a big fleet of slow ships is a pain. But, Bulk Freighters are just too expensive to use on internal cargo convoys. Just make sure you do a headcount when you arrive in each system."`
 			choice
 				`	"Okay, whatever it takes to further the cause of freedom, I'll do it."`
 					accept
-	
+
 	npc accompany save
 		government "Free Worlds"
 		personality timid escort
@@ -953,7 +955,7 @@ mission "FW Supply Convoy 1"
 		personality plunders staying
 		system "Sabik"
 		fleet "Small Southern Pirates" 2
-	
+
 	on visit
 		dialog `You have reached <planet>, but you left part of your convoy behind! Better depart and wait for them to arrive in this star system.`
 	on complete
@@ -964,7 +966,8 @@ mission "FW Supply Convoy 1"
 mission "FW Pirates 1"
 	name "Pirate Reconnaissance"
 	description "Scout out four pirate systems on the southern fringe of human space, then report back to Tomek on <planet>."
-	reminder ""
+	reminder "Tomek has asked to see you in the <origin> spaceport."
+	"reminder name" "Assist the Free Worlds"
 	source "Longjump"
 	waypoint "Antares"
 	waypoint "Men"
@@ -974,7 +977,7 @@ mission "FW Pirates 1"
 		has "FW Supply Convoy 1: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		"salary: Free Worlds" = 2100
 		log "Tomek, from the Free Worlds Council, is trying to decide how to best deal with the threat of the pirates to the south of Free Worlds space."
@@ -986,10 +989,10 @@ mission "FW Pirates 1"
 				`	"Agreed."`
 					goto agree
 				`	"But isn't the Navy still the bigger threat?"`
-			
+
 			`	"They certainly are, but there's little we can do about them right now aside from prepare for their next move. We have absolutely no desire to take all of human space away from the Republic. All we want is the freedom to govern our own selves, here in our one corner of the galaxy. So attacking systems that the Republic holds right now would make absolutely no sense, and would likely only embolden the Republic, reinforcing their desire to see us conquered."`
 			`	"I suppose you're right," you say.`
-			
+
 			label agree
 			`	"So, here's the plan," he says. "These four systems belong to the pirates." He points to them on the map. "We want you to scout out all four systems. Just a quick fly-through, no need to land on their planets. Then report back to us, and we'll decide what our next step will be."`
 			choice
@@ -1007,7 +1010,7 @@ mission "FW Pirates 1"
 			label leave
 			`	As you are about to leave, he says, "Oh, one other thing: you've been approved for a salary raise to 2,100 credits. We figure that helping you maintain a slightly larger ship is a worthwhile investment. Congratulations, Captain."`
 				accept
-	
+
 	on visit
 		dialog phrase "generic waypoint on visit"
 	on complete
@@ -1019,14 +1022,15 @@ mission "FW Pirates 1"
 mission "FW Senate 1"
 	name "Senator Huygens"
 	description "Meet Senator Arianna Huygens on <planet>, and transport her to the new Free Worlds Senate building on Bourne."
-	reminder ""
+	reminder "Return to the spaceport on <origin> to see if Tomek is waiting for you."
+	"reminder name" "Assist the Free Worlds"
 	source "Longjump"
 	destination "Mere"
 	to offer
 		has "FW Pirates 1: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		log "The Free Worlds have finally elected a Senate, which will be convening for the first time soon on Bourne."
 		conversation
@@ -1048,7 +1052,7 @@ mission "FW Senate 1B"
 		has "FW Senate 1: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		event "fw senate timer" 8
 		conversation
@@ -1072,7 +1076,7 @@ mission "FW Senate 1B"
 			`	"The correct answer," she says, "was, 'nothing whatsoever; they are entirely different disciplines.' Now, hurry up, I hope to be on Bourne a week from now." You consider explaining to her that it's impossible to get there that fast using a hyperdrive, but decide against it.`
 			`	It's a good thing you have a jump drive.`
 				accept
-	
+
 	on visit
 		dialog `You land on <planet>, but realize that your escort carrying Senator Huygens hasn't entered the system yet. Better depart and wait for it to arrive.`
 	on complete
@@ -1128,7 +1132,7 @@ mission "FW Pirates 2"
 		has "FW Senate 1B: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		conversation
 			`A few minutes later, Tomek shows up at your ship. "Glad you made it," he says. "Sorry to disappear on you earlier."`
@@ -1150,36 +1154,36 @@ mission "FW Pirates 2"
 					goto antares
 				`	"Occupying four pirate systems in perpetuity would be a huge drain on our resources. Why not try to negotiate with them, say by offering those worlds freedom from our interference as long as they stop supporting pirate fleets?"`
 					goto diplomacy
-			
+
 			action
 				set "fw pirate suggestion: greenrock"
 			`	"That's definitely the fastest solution," he says, "although it would also be a difficult one. Defending an assault from the Navy was one thing, but subjugating the seat of pirate power in the region is another. It would be a great show of strength, though, not only to the pirates, but also to the Republic."`
 				goto next
-			
+
 			label antares
 			action
 				set "fw pirate suggestion: antares"
 			`	"Sounds reasonable to me," he says. "We could probably do that with minimal loss of life. But the risk is that Greenrock would still refuse to surrender. Anyone could nip at the weakest member of the herd, but if we take down Greenrock first it would be a great show of strength, not only to the pirates, but also to the Republic."`
 				goto next
-			
+
 			label diplomacy
 			action
 				set "fw pirate suggestion: diplomacy"
 			`	He frowns. "Negotiate with criminals?"`
 			`	"I'm told that only a small portion of the people on those worlds actually engage in piracy," you say, "and many of them are children pressed into service as crew members."`
 			`	"That may be," he says, "but their leaders are dangerous criminals, perhaps even more dangerous than the Navy, because they have no honor or morality. Every anarchist world is also a possible haven for other lawless individuals, including any of the Alphas who are still in hiding, so I say we need to capture and control those worlds. The heart of piracy in this region is at Greenrock, and if we take down Greenrock first it would be a great show of strength, not only to the pirates, but also to the Republic."`
-			
+
 			label next
 			`	"But I suppose we need to wait for the Senate to decide?" you ask.`
 			`	"Perhaps," he says. "In the meantime, I've got a related mission for you. While the Senate is deliberating, I'd like you to lead a patrol through our systems in the Southern Rim, to keep up enough of a presence to keep the pirates at bay. Once you've finished patrolling, bring the fleet back to <planet>. By then I should be back there, and we'll discuss our next steps."`
 				accept
-	
+
 	npc
 		government "Free Worlds"
 		personality heroic escort
 		fleet "Small Free Worlds" 2
 		fleet "Large Free Worlds"
-	
+
 	on visit
 		dialog phrase "generic waypoint on visit"
 	on complete
@@ -1219,7 +1223,8 @@ mission "FW Pirates Patch"
 mission "FW Pirates: Attack 1"
 	name "Attack Greenrock"
 	description "Disobeying the Senate's orders, head to <destination> and gather a Free Worlds fleet for an all-out attack on the pirate world of Greenrock."
-	reminder ""
+	reminder "Visit the <origin> spaceport to see if Tomek is there to discuss next steps."
+	"reminder name" "Assist the Free Worlds"
 	source "Longjump"
 	destination "Trinket"
 	to offer
@@ -1229,7 +1234,7 @@ mission "FW Pirates: Attack 1"
 		not "FW Refinery 1: offered"
 	to fail
 		has "FW Pirates: Diplomacy 1: done"
-	
+
 	on offer
 		log "Given orders by the Free Worlds Senate to escort a diplomatic mission to the anarchist planet Thule. Tomek is not happy about bargaining with the pirates instead of fighting them."
 		conversation
@@ -1243,18 +1248,18 @@ mission "FW Pirates: Attack 1"
 				`	"Why? What's going on?"`
 			`	"Those fools in the Senate want us to negotiate with the pirates," he says. "We need to save them from their own stupidity. I've rallied a battle fleet waiting for you on <planet>, brave captains who are willing to join an assault on Greenrock."`
 				goto others
-			
+
 			label yes
 			`	"Then head to <planet> immediately. I've rallied some militia captains there who will join you in a battle fleet. Our target is Greenrock. It's now or never, before the Senate finishes their work of castrating our military."`
-			
+
 			label others
 			`	Just then, JJ walks out of the bar and sees you talking with Tomek. "Tomek," he says, "what are you doing? Freya and I are waiting inside." He beckons you into the bar.`
 			`	Inside, Freya and Alondo are sitting at a table looking at Tomek's battered galactic map. Tomek, JJ, and you sit down with them.`
 				goto explain
-			
+
 			label diplomacy
 			`You find Tomek in the spaceport bar, talking with Freya, JJ, and Alondo around Tomek's battered galactic map. "Well, Captain," says Tomek, "you're going to be happy to hear this. The Senate recommended the same approach you did: negotiating with the pirates." He seems very upset at this.`
-			
+
 			label explain
 			`	JJ explains, "We've been asked to deliver an ultimatum to each pirate world: the Free Worlds maintains the right to attack any ships engaged in piracy. Any world that continues to support piracy, slavery, or illegal weapons manufacture will be a valid military target for us. But first, we are to offer each world the opportunity to become truly autonomous and free from outside intervention, if they will pledge to cease those activities."`
 			`	Freya says, "The thing is, just like any other world, most people on the 'pirate' planets are just ordinary farmers, or factory workers, or whatever. The only difference is, they want no off-world government telling them how to live. So that's what we're going to offer them."`
@@ -1265,17 +1270,17 @@ mission "FW Pirates: Attack 1"
 					goto anarchists
 				`	"That doesn't make any sense. If we leave those pirate worlds alone, they'll stab us in the back some time in the future."`
 					goto disagree
-			
+
 			`	"Well, I think the Senate has water flowing through their veins instead of blood," says Tomek, "and I think asking anarchists to make a binding diplomatic contract is an exercise in futility. We should speak with them in the only language they'll understand: violence."`
 				goto plan
-			
+
 			label anarchists
 			`	"Good question," Tomek remarks mockingly. "It's almost like this will be an exercise in futility. We should speak with them in the only language they'll understand: violence."`
 				goto plan
-			
+
 			label disagree
 			`	"Absolutely," says Tomek. "The Senate doesn't know what's best for them. Perhaps we should save them from their own stupidity and make sure the right thing gets done. A world of anarchists will never come to a binding agreement. We should speak with them in the only language they'll understand: violence."`
-			
+
 			label plan
 			`	"Tomek," says Freya, "this is a democracy. We follow the Senate's orders."`
 			`	"And what if those orders are wrong?" Tomek shouts, drawing attention from some patrons of the bar. "When has diplomacy ever worked with pirates? Did diplomacy work for the Republic in the 2800s when they sought to eliminate slave trades across the galaxy? Has diplomacy worked during the years of neglect that the Navy has shown us with the constant raids that the South has experienced? No, it didn't! It was the force of the Republic Navy that nearly eliminated the slave trade! It was the force of OUR militia which finally put an end to the constant raids against our people!"`
@@ -1287,10 +1292,10 @@ mission "FW Pirates: Attack 1"
 				`	"So, we're not going to attack the pirates?"`
 			`	Tomek says, "No, we're just going to let them sit there waiting to stab us in the back at the first opportunity."`
 				goto senate
-			
+
 			label agree
 			`	Tomek looks at you in disbelief. "So you're just going to agree with them? You're just going to let the pirates stab us in the back at the first opportunity?"`
-			
+
 			label senate
 			`	JJ puts a hand on his shoulder and says, a little more firmly than Alondo did, "Calm down, Tomek. We're obeying the orders of the Senate. We have to honor the democratic process even when we don't like the decisions they make."`
 			`	"Oh, the Senate. Of course. The Senate this, the Senate that," Tomek says mockingly while throwing his head back. "The Senate is in no position to be commanding this war. They do not have the military experience of JJ or myself. Do you think the Republic Parliament is busying themselves voting on every little fleet movement, or do you think they've put this in the hands of the Navy and told them to win this war? I made my reasons clear to you all many times why I didn't want to convene the Senate, because they would only hinder and handicap us from winning this war, and that's exactly what they're already doing!"`
@@ -1298,7 +1303,7 @@ mission "FW Pirates: Attack 1"
 			`	"And it'll be by the grace of God that we don't all end up dead because of it," Tomek responds.`
 			`	JJ turns to you and Alondo. "<first>. Alondo. I pray your mission to Thule is a success."`
 			`	"I'll introduce you to your escort," says Tomek, shaking off JJ's hand as he leads you out of the bar.`
-			
+
 			branch remember
 				not "fw pirate suggestion: diplomacy"
 			`	Once you are outside, he pulls you aside and says, "If at any point you are attacked by pirates along the way or change your mind, head to <planet>. I've rallied a battle fleet waiting there, brave captains who are willing to join in an assault on Greenrock. If you join them, they should have enough firepower to take the system."`
@@ -1308,7 +1313,7 @@ mission "FW Pirates: Attack 1"
 					accept
 			`	"Never mind," he says, "I guess you're as weak-willed as the rest of them." He walks back into the bar and leaves you alone.`
 				accept
-			
+
 			label remember
 			`	Once you are outside, he pulls you aside and says, "Remember what we talked about, <first>." He walks back into the bar and leaves you alone.`
 				accept
@@ -1326,7 +1331,7 @@ mission "FW Pirates: Attack 2"
 		has "FW Pirates: Attack 1: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		conversation
 			`When you land on <origin>, you find the fleet that Tomek mentioned: a few militia heavy and medium warships, a carrier, three squadrons of interceptors, and even four merchant ships of varying sizes. In total the fleet is nearly as large as one of the fleets that defended Sabik or Kornephoros, but as you survey the motley mix of grizzled militia veterans, young, naive interceptor pilots, and eager merchant captains, you can't help but wonder if a fleet of this size has a good chance against the strongest pirate world in Southern space.`
@@ -1338,7 +1343,7 @@ mission "FW Pirates: Attack 2"
 			`	You speak with some of the captains of the invasion fleet. Apparently Tomek has been busy visiting spaceports and giving rousing speeches about ending piracy and slavery once and for all in the South, hence the fleet being so large despite being unsanctioned by the Senate. That also explains the inclusion of a few merchant captains in the fleet, likely local captains who overheard the speeches and aren't interested in joining the Free Worlds to fight against the Navy, but are more than happy to make life easier for their freighters if this succeeds.`
 			`	You plan to leave after nightfall, which should hopefully mean that Alondo doesn't realize that you've left him behind until it's too late. Now all that remains is for you to travel to <system>, defeat whatever opposition you find, and land on <planet>. Or die trying.`
 				accept
-	
+
 	on accept
 		event "battle for Greenrock"
 
@@ -1389,7 +1394,7 @@ mission "FW Pirates: Attack 2"
 			variant
 				"Mule (Heavy)"
 				"Dagger"
-	
+
 	on visit
 		dialog `You've landed on <planet>, but there are still pirates defending the system. All pirates in the system must be eliminated before <planet> can be taken.`
 	on complete
@@ -1404,10 +1409,10 @@ mission "FW Pirates: Attack 2"
 				`	"What now?"`
 				`	"I'm sure we'll be getting in trouble for this."`
 					goto trouble
-			
+
 			`	Tomek smiles. "Now we do what we can to rout the criminals and warlords out of this place while we have the advantage. The more damage we can do to them, the less innocent people within the Free Worlds will be hurt by piracy in the future. I've already ordered the men to sweep the spaceport, and we'll be leaving a fleet stationed here for some time to keep the peace. In time we may need to pull back to focus on the Navy again, but for now Greenrock is ours."`
 			`	"What about the Senate?" you ask. "We'll certainly be in trouble for this."`
-			
+
 			label trouble
 			`	"No good deed goes unpunished, I suppose," Tomek says. "Despite the great opportunity we've created for the Free Worlds, I have no doubt that the Senate will not be happy with the actions we took here. Should they attempt to punish us, let me take full responsibility for what was done here. They need me, so my punishment will not be too severe, and any punishment that is placed upon you should hopefully be minor by comparison. If asked, you were simply following the orders of a superior."`
 			`	Just then, you hear another ship coming in for a landing. You both look up to see a Falcon landing in the spaceport: Alondo's Falcon that you were supposed to escort to Thule. Tomek has a somber look on his face. "Let me speak with them first," he says to you. "Meet with us in the spaceport later. Hopefully I'll have smoothed things over by then."`
@@ -1492,14 +1497,15 @@ event "battle for Greenrock"
 mission "FW Pirates: Attack 3"
 	name "Early Warning"
 	description "The early warning systems you installed on Hope have detected a heightened Navy presence. Travel to <destination> to defend against the potential Navy assault. Any punishment for the invasion of Greenrock will come later."
-	reminder ""
+	reminder "Meet Alondo and Tomek in the <origin> spaceport. If asked about your participation in the attack on Greenrock, say that you were following the orders of a superior."
+	"reminder name" "Assist the Free Worlds?"
 	source "Greenrock"
 	destination "Deep"
 	to offer
 		has "FW Pirates: Attack 2: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		conversation
 			`When you return to the spaceport, you're pointed to a small tent staging area by a militia officer. Inside you find Tomek speaking with Freya and Alondo, both of whom look rather unhappy.`
@@ -1513,16 +1519,16 @@ mission "FW Pirates: Attack 3"
 					goto no
 			`	"The orders of your superior were the orders from the Senate to escort me to Thule for a diplomatic mission," Alondo responds angrily. "Now that I'm late and word of this has spread quickly, the people of Thule are not interested in negotiating. I'm sure the Senate would love to hear your explanation. You know full well that you should not have come here, yet you did. You, Tomek, and every other captain here will be answering to the Senate shortly."`
 				goto emergency
-			
+
 			label no
 			branch live
 				random < 99
 			`	Freya heaves a deep sigh and looks to the side for a moment before reaching to her hip, drawing her sidearm, and shooting you. You do not have an opportunity to react. You must have caught Freya on a particularly bad day. Try again.`
 				die
-			
+
 			label live
 			`	"Well maybe you'll be willing to explain yourself to the Senate," Alondo responds angrily. "Your orders were to escort me to Thule for a diplomatic mission, but now that I'm late and word of this has spread quickly, the people of Thule are not interested in negotiating. You know full well that you should not have come here, yet you did. You, Tomek, and every other captain who took part in this attack will be answering to the Senate shortly."`
-			
+
 			label emergency
 			`	Before anyone can continue arguing, JJ rushes into the tent. "Sorry to interrupt, but this little spat is going to need to wait. I just got word that our sensors on Hope have detected increased Navy fleet movements. It seems like they're getting ready for an assault."`
 			`	"Have they entered our space?" Alondo asks.`
@@ -1533,10 +1539,10 @@ mission "FW Pirates: Attack 3"
 			`	With that, JJ leaves the tent, hurrying off to a ship. Alondo too leaves without a word. As Freya begins to leave, she turns back to you and Tomek. "I'm very disappointed in you. Both of you." She exits the tent, leaving you and Tomek alone.`
 			`	"You should get going," Tomek says solemnly. "And don't get yourself killed in this battle just because of this little mess here. As disappointed as they might be, you still have a part to play. The Free Worlds still needs you. I can feel it." He pauses for a moment before saying, "See you on <planet>," and leaving.`
 				accept
-	
+
 	on enter
 		dialog `When you launch, you receive a message from the Terebinth, Alondo's transport. "Greetings, Captain <last>. This is the captain of the F.S. Terebinth. I have the Council in tow. I know that Greenrock has been suppressed, but I wouldn't be surprised if there are pirates looking for revenge. Care to watch my back on our way to <planet>? Thanks."`
-	
+
 	npc accompany save
 		government "Free Worlds"
 		personality timid escort
@@ -1546,7 +1552,7 @@ mission "FW Pirates: Attack 3"
 		personality vindictive
 		system "Sargas"
 		fleet "Large Southern Pirates" 2
-	
+
 	on visit
 		dialog phrase "generic arrived-without-npc dialog"
 
@@ -1556,7 +1562,6 @@ mission "FW Pirates: Diplomacy 1"
 	autosave
 	name "Pirate Diplomacy"
 	description "Following the Senate's orders, travel to <destination> and negotiate with the ruling authorities. Don't fight pirates if you don't have to, and don't let your escort be destroyed."
-	reminder ""
 	source "Longjump"
 	destination "Thule"
 	clearance
@@ -1567,12 +1572,12 @@ mission "FW Pirates: Diplomacy 1"
 		not "FW Refinery 1: offered"
 	to fail
 		has "event: battle for Greenrock"
-	
+
 	npc accompany save
 		government "Free Worlds"
 		personality timid escort
 		ship "Falcon" "F.S. Terebinth"
-	
+
 	on visit
 		dialog phrase "generic arrived-without-npc dialog"
 	on complete
@@ -1591,7 +1596,7 @@ mission "FW Pirates: Diplomacy 2"
 		has "FW Pirates: Diplomacy 1: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		event "battle for Thule"
 		conversation
@@ -1604,7 +1609,7 @@ mission "FW Pirates: Diplomacy 2"
 			`	Before he has a chance to respond, the sky lights up with incoming particle beams, and you see one of the Terebinth's engines erupt in a gout of flames. "What the hell?" says Alondo.`
 			`	The captain of the Terebinth, who is standing next to you, stares slack-jawed at his ship for a second before jumping into action. "Captain <last>," he says, "fire up your ship immediately and go after whoever is attacking us. I'll call for backup, but you will need to keep the attackers distracted until they arrive."`
 				launch
-	
+
 	npc evade
 		government "Pirate"
 		personality plunders
@@ -1633,7 +1638,7 @@ mission "FW Pirates: Diplomacy 2"
 		ship "Falcon (Plasma)" "F.S. White Oak"
 		ship "Falcon (Plasma)" "F.S. Larch"
 		ship "Falcon (Plasma)" "F.S. Ironwood"
-	
+
 	on visit
 		dialog phrase "generic pirate fleet battle on visit"
 
@@ -1656,7 +1661,7 @@ mission "FW Pirates: Diplomacy 3"
 		has "FW Pirates: Diplomacy 2: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		"reputation: Independent" >?= 10
 		event "Thule becomes independent"
@@ -1676,12 +1681,12 @@ mission "FW Pirates: Diplomacy 3"
 			`	"So, what do we do next?" you ask.`
 			`	"Well, the Terebinth is patched up, but they could use an escort back to <planet>. After that, you'll have to see what the Senate or the Council want you to do."`
 				accept
-	
+
 	npc accompany save
 		government "Free Worlds"
 		personality timid escort
 		ship "Falcon" "F.S. Terebinth"
-	
+
 	on visit
 		dialog phrase "generic arrived-without-npc dialog"
 
@@ -1697,7 +1702,7 @@ mission "FW Pirates: Diplomacy 4"
 		has "FW Pirates: Diplomacy 3: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		event "fw suppressed Greenrock"
 		conversation
@@ -1726,12 +1731,12 @@ mission "FW Pirates: Diplomacy 4"
 			`	"No," JJ says. "At least not yet. If the Navy is about to attack then we need everyone we can get. We'll resolve this matter once we have the time. And for now, Tomek is still a part of the Council. But if you won't listen to his orders, then I imagine you'll listen to mine, and I agree with Tomek, at least in this instance. Do what he says. Move our forces to <system> and recall any patrols."`
 			`	Freya doesn't argue with JJ. "We should get going," says Alondo. "The Terebinth has room for all of us. I'm sure Tomek will find his own way to <planet>."`
 				accept
-	
+
 	npc accompany save
 		government "Free Worlds"
 		personality timid escort
 		ship "Falcon" "F.S. Terebinth"
-	
+
 	on visit
 		dialog phrase "generic arrived-without-npc dialog"
 
@@ -1753,7 +1758,7 @@ mission "FW Early Warning 1"
 			has "FW Pirates: Diplomacy 4: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		conversation
 			branch greenrock
@@ -1764,10 +1769,10 @@ mission "FW Early Warning 1"
 			`	"That is yet to be seen," says Freya, "but right now we're in the red. Do you know how much we're going to need to spend on repairs as a result of this stunt of yours, not only in credits but in man-hours? A massive amount of our fleet is out of commission because of this. If the Navy attacked now we'd be practically defenseless."`
 			`	Tomek pauses for a moment, allowing JJ to step in. "We can discuss the consequences of Tomek's actions later. For now we need to focus on the situation at hand."`
 				goto report
-			
+
 			label greenrock
 			`You arrive at the quartermaster's building in the spaceport where the militia are gathering. The Council are standing outside, along with a silent crowd of militia officers who look as though they've just watched their parents fighting.`
-			
+
 			label report
 			`	"Let's get inside," Tomek says, motioning for a number of militia officers to follow. As they file in, he also motions to you.`
 			choice
@@ -1779,7 +1784,7 @@ mission "FW Early Warning 1"
 				has "fw caught navy planting sensors"
 			`	"Whatever we're capable of, they're capable of and then some," says JJ. "I wouldn't be surprised if they know about our sensors and are trying to use them against us."`
 				goto next
-			
+
 			label sensors
 			`	"Captain <last> discovered a Navy Gunboat planting sensors of their own onto Hope when we installed ours," JJ says. "Surely they suspect that we have some as well."`
 			label next
@@ -1789,7 +1794,7 @@ mission "FW Early Warning 1"
 			`	"None," says an officer. "Most of our patrols have been sticking close to Tarazed to stay out of reach of the Navy. It'll take a few more days for them to begin arriving."`
 			branch "no casualties"
 				has "FW Pirates: Invasion Fleet: done"
-			
+
 			`	"We could sure use those ships that were lost attacking Greenrock," Freya snips.`
 				goto task
 
@@ -1799,7 +1804,7 @@ mission "FW Early Warning 1"
 			label task
 			`	Tomek ignores her. "Alright, Captain <last>, I want you to scout <waypoints>. Simply enter the systems, look at what forces the Navy has there, then leave as soon as possible. We need to know what we're up against, if the Navy truly are moving to attack from Wei. If it turns out this is a distraction, hopefully we'll have intel from the returning patrol fleets by then."`
 				accept
-	
+
 	npc
 		government "Republic"
 		personality staying heroic
@@ -1854,7 +1859,7 @@ mission "FW Early Warning 1"
 			variant
 				"Protector (Quad Blaster)"
 				"Protector"
-	
+
 	on visit
 		dialog phrase "generic waypoint on visit"
 
@@ -1868,7 +1873,8 @@ mission "FW Early Warning 2"
 	destination "Harmony"
 	passengers 1
 	blocked `JJ contacts you and says, "Captain, you're going to need a bunk free for me. Do you have space?" You do not, so you should complete or abort another mission to make room for him, then return here.`
-	reminder ""
+	reminder "Return to <origin> with a bunk free for JJ."
+	"reminder name" "Assist the Free Worlds"
 	to offer
 		has "FW Early Warning 1: done"
 	on fail
@@ -1908,7 +1914,7 @@ mission "FW Early Warning 2"
 			label end
 			`	"Alright, let's move quickly," he says. "There's no telling when the Navy could attack. Chart a course for <destination>. I'll contact the Navy and arrange the meeting on our way there."`
 				accept
-	
+
 	on visit
 		dialog `You land on <planet>, but realize that your escort carrying JJ hasn't entered the system yet. Better depart and wait for it to arrive.`
 
@@ -1926,7 +1932,7 @@ mission "FW Early Warning 3"
 		has "FW Early Warning 2: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		log "People" "Ranulph Hines" "Ranulph Hines is a commander within the Republic Navy. While a competent leader, he has a reputation for disregarding many of the Navy's old traditions, instead preferring to do things his own way."
 		conversation
@@ -1962,10 +1968,10 @@ mission "FW Early Warning 3"
 			`	"Your days are numbered, Soleau," Hines shouts, but he remains in his chair and gives no orders to his soldiers.`
 			`	The Navy allows you to leave unmolested as you enter your ship with JJ. "Launch your ship immediately and return to <planet>," he says. "The only thing that rivals honor among the Navy is duty, and I don't want to be around when Hines starts whipping his men into his shape."`
 				launch
-	
+
 	on enter "Kornephoros"
 		dialog `Upon entering <system>, you spot Free Worlds ships in combat with the Navy. It looks like the Navy only sent a small force so far; there are only a few ships remaining and there don't appear to be many destroyed ships. Regardless, the Free Worlds captains defending the system would probably appreciate help clearing out the rest before you land.`
-	
+
 	npc
 		government "Free Worlds"
 		personality heroic disables staying
@@ -2009,7 +2015,7 @@ mission "FW Early Warning 3"
 				"Cruiser"
 				"Gunboat"
 				"Rainmaker"
-	
+
 	on visit
 		dialog `You've landed on <planet>, but you haven't yet completed all the objectives. Either there are still Navy ships in the system, or one of your ships carrying JJ is not yet in the system.`
 
@@ -2025,7 +2031,7 @@ mission "FW Early Warning 4"
 		has "FW Early Warning 3: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		event "battle in Wei"
 		conversation
@@ -2033,7 +2039,7 @@ mission "FW Early Warning 4"
 			`	"Not quite," says JJ. "Although I think we won a small victory in another way."`
 			`	"You'll have to tell me later," Tomek says, beginning to shout as ships around you begin to take off. "Captain <last>, get your ship ready for the air. Our sensors tell us there's a massive Navy fleet in <system>. They could jump in here any hour now. I've ordered a preemptive strike; we're going to rush into <system> and take them head on before they can reach our territory. Detain any surviving Navy personnel on <planet> and we'll send in transports to either ferry them back to the Republic if they agree to join the Oathkeepers, or to Bourne if they refuse. Now get going. We have no time to waste."`
 				accept
-	
+
 	npc
 		government "Free Worlds"
 		personality heroic disables escort
@@ -2111,7 +2117,7 @@ mission "FW Early Warning 4"
 				"Protector (Quad Blaster)" 2
 				"Frigate"
 				"Rainmaker" 2
-	
+
 	on visit
 		dialog `There are still Navy ships overhead. Staying on <planet> while your allies are dying in orbit would be a very bad idea.`
 	on complete
@@ -2161,7 +2167,7 @@ mission "FW Senate Hearing"
 		has "FW Pirates: Attack 3: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		clear "salary: Free Worlds"
 		conversation
@@ -2176,7 +2182,7 @@ mission "FW Senate Hearing"
 			label tomek
 			`	"Tomek is on his way to the Senate right now," Freya says. "He left as soon as the news of the victory arrived. I imagine his Senate hearing will have occurred by the time you reach <planet>." She pauses. "Goodbye, Captain."`
 				accept
-	
+
 	on complete
 		event "wolf pack reveal" 30
 		event "fw stripped of service"
@@ -2259,7 +2265,7 @@ mission "FW Refinery 1"
 		has "FW Pirates: Diplomacy 4: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		conversation
 			`JJ and Freya meet you soon after you land on <origin>. "Great work in the battle, Captain," Freya says. "Unfortunately, we now need to turn our attention to cleaning up Tomek's mess."`
@@ -2299,17 +2305,17 @@ mission "FW Refinery 1A"
 	destination "Smuggler's Den"
 	cargo "refinery equipment" 10
 	blocked "You have reached <origin>, but you do not have ten tons of cargo space free for the equipment. Return here when you have made more space available."
-	reminder ""
+	reminder "Return to <origin> with ten tons of cargo space free so you can bring the refinery equipment back to <destination>."
 	to offer
 		has "FW Refinery 1: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		conversation
 			`Your landing site is an abandoned settlement a thousand kilometers from <origin>'s main spaceport. It's an old oil field that ran dry decades ago, and only a few of the landing pads are still usable. The Syndicate employees quickly load the cargo onto your ship, and say, "Now, take off quickly, before the Navy sees us doing business with a ship flying Free Worlds colors."`
 				launch
-	
+
 	on visit
 		dialog phrase "generic cargo on visit"
 	on complete
