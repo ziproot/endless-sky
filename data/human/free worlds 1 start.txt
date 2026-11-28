@@ -595,7 +595,7 @@ mission "FW Hope Recon 1"
 	destination "Hope"
 	cargo "sensors" 10
 	blocked `Freya contacts you and says, "<first>, you're going to need ten tons of cargo space for this next mission." You should return here after freeing up <capacity>.`
-	reminder "Visit Tomek at the <origin> spaceport for your next assignment. You will need ten tons of cargo space."
+	reminder "Visit Tomek at the <origin> spaceport for your next assignment. You will need <capacity>."
 	"reminder name" "Assist the Free Worlds"
 	to offer
 		has "FW Syndicate Diplomacy 1D: done"
@@ -2305,7 +2305,7 @@ mission "FW Refinery 1A"
 	destination "Smuggler's Den"
 	cargo "refinery equipment" 10
 	blocked "You have reached <origin>, but you do not have ten tons of cargo space free for the equipment. Return here when you have made more space available."
-	reminder "Return to <origin> with ten tons of cargo space free so you can bring the refinery equipment back to <destination>."
+	reminder "Return to <origin> with <capacity> so you can bring the refinery equipment back to <destination>."
 	to offer
 		has "FW Refinery 1: done"
 	on fail
