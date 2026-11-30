@@ -823,7 +823,8 @@ mission "FW Northern 1"
 		has "event: fw occupying the north"
 	passengers 1
 	blocked `You receive a message from Freya: "Captain, please meet up with us as soon as you have a bunk free for Alondo." You have no bunks free, so you should return here once you have made one available.`
-	reminder ""
+	reminder "Return to <origin> as soon as you have a bunk free for Alondo."
+	"reminder name" "Assist the Free Worlds"
 	on fail
 		dialog phrase "free worlds failed"
 
@@ -867,7 +868,8 @@ mission "FW Northern 1"
 mission "FW Northern 2"
 	name "Meet With Freya"
 	description "Now that the northern star systems are secured, go back to <planet> to meet with Freya and work with her to remove any surveillance equipment the Navy installed in the Wei system or elsewhere."
-	reminder ""
+	reminder "Meet Alondo in the <origin> spaceport to discuss next steps."
+	"reminder name" "Assist the Free Worlds"
 	source "New Tibet"
 	destination "Dancer"
 	to offer
@@ -905,7 +907,8 @@ mission "FW Northern 2A"
 		has "FW Northern 2: done"
 	passengers 1
 	blocked "To continue this mission, you need a bunk free for Freya. Return here when you have made one available."
-	reminder ""
+	reminder "Return to <origin> with a bunk free for Freya to begin searching for surveilllance equipment."
+	"reminder name" "Search for Surveillance Equipment"
 	on fail
 		dialog phrase "free worlds failed"
 
@@ -1051,7 +1054,8 @@ mission "FW Northern 3B"
 	autosave
 	name "Dreadnoughts to <planet>"
 	description "Escort two more Dreadnoughts to <destination> to help defend the front against any Navy incursions."
-	reminder ""
+	reminder "Visit the <origin> spaceport to meet with Freya and celebrate your promotion."
+	"reminder name" "Promotion Celebration"
 	source "Zug"
 	destination "Clark"
 	to offer
@@ -1369,7 +1373,8 @@ mission "FW Alphas 1.1A"
 	autosave
 	name "Danforth to <planet>"
 	description "Escort Admiral Danforth's ship to <destination> so that he can leave Free space without being accidentally attacked."
-	reminder ""
+	reminder "Meet Nguyen in the <origin> spaceport to discuss next steps"
+	"reminder name" "Assist the Oathkeepers"
 	source Poisonwood
 	destination "New Tibet"
 	to offer
@@ -1474,7 +1479,8 @@ mission "FW Bloodsea 1"
 		has "fw alphas done"
 	passengers 1
 	blocked `Alondo contacts you and asks, "Do you have a bunk ready for me?" You do not, so you will need to free one up to continue this mission.`
-	reminder ""
+	reminder "Return to <origin> with a bunk free for Alondo to continue the mission."
+	"reminder name" "Assist the Free Worlds"
 	on fail
 		dialog phrase "free worlds failed"
 
@@ -1768,8 +1774,9 @@ mission "FW Albatross 1"
 	landing
 	name "Freya to <planet>"
 	description "Bring Freya to <planet> to meet up with JJ and make plans for convincing Albatross to give up piracy and join the Free Worlds."
-	blocked ""
-	reminder ""
+	blocked `Freya contacts you as you approach and says "Captain <last>, make sure you have a bunk free for me when you land." You do not, so you should return here once you have made one available.`
+	reminder "Return to <origin> once you have a bunk free for Freya."
+	"reminder name" "Assist the Free Worlds"
 	source "Zug"
 	destination "Dancer"
 	to offer
@@ -1967,7 +1974,8 @@ mission "FW Rand 1"
 	clearance
 	passengers 2
 	blocked "You need a bunk free for Freya (in addition to JJ) to continue this mission."
-	reminder ""
+	reminder "Return to <origin> with <capacity> for Freya and JJ."
+	"reminder name" "Assist the Free Worlds"
 	to offer
 		has "FW Albatross 2B: done"
 	on fail
@@ -2316,8 +2324,9 @@ mission "FW Defend New Tibet"
 mission "FW Liberate Delta Sagittarii"
 	name "Liberate Delta Sagittarii"
 	description "Lead a Free Worlds fleet to drive the Navy out of Delta Sagittarii. Another fleet ought to be arriving from the Rim at about the same time."
-	blocked ""
-	reminder ""
+	blocked `Freya contacts you as you approach the spaceport and says "Remember, you need two bunks free for me and JJ." You do not have two bunks free, so you should return here once you have made <capacity> available.`
+	reminder "Visit the <origin> spaceport with <capacity> to discuss next steps."
+	"reminder name" "Assist the Free Worlds"
 	source Wayfarer
 	destination "New Portland"
 	clearance
