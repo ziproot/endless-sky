@@ -22,7 +22,7 @@ mission "FWC Scouting 1"
 		has "FW Liberate Delta Sagittarii: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		log `Drove the Navy out of Delta Sagittarii with the help of the "Wolf Pack," a militia group in favor of more extreme measures who launched a preemptive strike before the main Free Worlds force arrived. The Free Worlds are now committed to fighting the Republic to a standstill rather than proving their innocence; the defector has been recaptured by the Syndicate and whatever information he had to share is now lost.`
 		conversation
@@ -36,7 +36,7 @@ mission "FWC Scouting 1"
 			label freya
 			`	"One more thing," says Freya, "while you're traveling up North, I wonder if you could help to escort a convoy from the Zeta Aquilae system. There's no huge rush, but they're carrying supplies we need for a new reactor core for the Dreadnoughts, so the sooner you can meet up with them, the sooner the new reactors will be available."`
 				accept
-	
+
 	npc
 		personality staying heroic
 		system "Kaus Borealis"
@@ -70,7 +70,7 @@ mission "FWC Attack Kaus Borealis"
 		has "FWC Scouting 1: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		event "fwc attack kaus borealis"
 		conversation
@@ -102,12 +102,12 @@ mission "FWC Attack Kaus Borealis"
 			`	"So, now we attack Kaus Borealis?" you ask.`
 			`	"That's right," he says. "Once again, the Wolf Pack will go in first and soften them up, then you and your ships will clean up. I've already given the Wolf Pack orders to attack, so please head straight to Kaus Borealis so you can join the fray before they have time to recover."`
 				accept
-	
+
 	on visit
 		dialog `You've landed on <planet>, but there are still Navy ships circling overhead. You should take off and help finish them off.`
 	on complete
 		event "fwc capture kaus borealis"
-	
+
 	npc
 		government "Free Worlds"
 		personality heroic escort
@@ -134,7 +134,7 @@ mission "FWC Attack Kaus Borealis"
 			variant
 				"Dreadnought"
 				"Osprey"
-	
+
 	npc evade
 		personality staying heroic
 		system "Kaus Borealis"
@@ -154,7 +154,7 @@ mission "FWC Attack Kaus Borealis"
 			variant
 				"Cruiser (Mark II)"
 				"Combat Drone" 4
-	
+
 	npc
 		personality staying derelict
 		system "Kaus Borealis"
@@ -187,7 +187,7 @@ mission "FWC Cebalrai 1"
 		has "FWC Attack Kaus Borealis: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		log "Captured the Kaus Borealis system from the Navy, even though the locals are still loyal to the Republic. Also, learned that the Wolf Pack ships have been using nuclear missiles, and that is why they were so effective in decimating the Navy fleet."
 		conversation
@@ -221,11 +221,11 @@ mission "FWC Cebalrai 1"
 				accept
 	on visit
 		dialog phrase "generic waypoint on visit"
-	
+
 	on enter "Cebalrai"
 		dialog
 			`There are a few Navy ships here, but nowhere near as many as were in the Kaus Borealis system before your last attack. Perhaps the Navy has decided to pull back their forces.`
-	
+
 	npc
 		personality staying heroic
 		system "Cebalrai"
@@ -246,8 +246,9 @@ mission "FWC Cebalrai 1B"
 	landing
 	name "Capture Cebalrai"
 	description "Lead an attack on the Cebalrai system and drive out or destroy any Navy ships that you find there."
-	blocked ""
-	reminder ""
+	blocked `As you land, Tomek contacts you and asks "Captain <last>, do you have any free bunks?" You do not, so you should come back once you have one.`
+	reminder "Return to <origin> with a free bunk."
+	"reminder name" "Assist the Free Worlds"
 	source "New Iceland"
 	destination "Tundra"
 	clearance
@@ -256,7 +257,7 @@ mission "FWC Cebalrai 1B"
 		has "FWC Cebalrai 1: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		event "fwc attack cebalrai"
 		event "fw tarazed republic"
@@ -266,12 +267,12 @@ mission "FWC Cebalrai 1B"
 			`	"Before we go on," Alondo says, "you two should know that I just received word that Tarazed has decided to officially sever ties with us."`
 			`	Tomek looks rather somber before saying, "Bold move for a system we have completely surrounded. They're none of our concern right now. Let's make our way to Cebalrai."`
 				accept
-	
+
 	on visit
 		dialog `You've landed on <planet>, but there are still Navy ships circling overhead. You should take off and help finish them off.`
 	on complete
 		event "fwc capture cebalrai"
-	
+
 	npc
 		government "Free Worlds"
 		personality heroic escort
@@ -292,7 +293,7 @@ mission "FWC Cebalrai 1B"
 			variant
 				"Osprey"
 				"Argosy (Blaster)" 2
-	
+
 	npc evade
 		personality staying heroic
 		system "Cebalrai"
@@ -342,7 +343,7 @@ mission "FWC Nuke Supply 1"
 		has "FWC Cebalrai 1B: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		conversation
 			`As you are bringing your ship in for a landing, you hear an odd plinking sound from the hull, similar to the sound of flying through a swarm of micrometeorites. After a few seconds, you realize that it's the sound of your ship being hit by small arms fire from the town below. Your hull is far too strong to be damaged by bullets, but the message is clear: you are not welcome here.`
@@ -371,10 +372,10 @@ mission "FWC Nuke Supply: Enemies"
 	non-blocking
 	to offer
 		has "FWC Nuke Supply 1: done"
-	
+
 	to fail
 		has "FWC Nuke Supply 1C: done"
-	
+
 	npc kill
 		government Republic
 		personality nemesis heroic
@@ -414,17 +415,17 @@ mission "FWC Nuke Supply 1B"
 		has "FWC Nuke Supply 1: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		conversation
 			`You land on <origin> and meet up with the grim-faced captain of a Container Transport named the Blue Yonder. "The cargo is already loaded up," he says, "and I'm ready to go. The sooner we get this stuff out of my cargo bays and I can get back to shipping food and medicine, the better. I really hope you folks on Council know what you're doing."`
 				accept
-	
+
 	npc accompany save
 		personality escort timid
 		government Merchant
 		ship "Container Transport" "F.S. Blue Yonder"
-	
+
 	on visit
 		dialog "You have reached <planet>, but the Blue Yonder is not here yet! Better depart and wait for them to arrive in this star system."
 
@@ -440,7 +441,7 @@ mission "FWC Nuke Supply 1C"
 		has "FWC Nuke Supply 1B: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		log "Delivered a load of enriched uranium to a warlord's fortress on Greenrock, in exchange for warheads for the Free Worlds to use against the Navy. Hopefully forming such a friendly relationship with dangerous criminals will not cause trouble for the Free Worlds in the future."
 		conversation
@@ -448,7 +449,7 @@ mission "FWC Nuke Supply 1C"
 				accept
 	on visit
 		dialog phrase "generic arrived-without-npc dialog"
-	
+
 	npc accompany save
 		personality escort timid
 		government Merchant
@@ -467,7 +468,7 @@ mission "FWC Diplomacy 1"
 		has "FWC Nuke Supply 1C: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		conversation
 			`A member of the Wolf Pack who identifies himself as "Odie" oversees the unloading of the warheads from your ship. "Excellent," he says. "It will take a while to install these in missiles. But once we do, in recognition of how much you have assisted us, Fifi has authorized us to sell them to you if you want."`
@@ -508,7 +509,7 @@ mission "FWC Diplomacy 1B"
 	reminder ""
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		event "fw safe passage starts"
 		event "fw safe passage ends" 7
@@ -531,7 +532,7 @@ mission "FWC Diplomacy 1B"
 			label nukes
 			`	"No, no, of course not," says Alondo. "If the Navy picked those up on their sensors, they'd blast us out of the sky long before we could land on Earth. Anyway, let's get going and hope for the best."`
 				accept
-	
+
 	npc accompany save
 		government "Escort"
 		personality timid escort
@@ -553,7 +554,7 @@ mission "FWC Diplomacy 1C"
 	passengers 2
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		log "Visited Earth with Alondo to try to pressure Parliament into agreeing to a peace deal. The negotiations failed. Only escaped the planet safely because a Free Worlds ship in orbit threatened to bombard the Parliament building."
 		log "Rescued Katya from the Republic's custody. She is not happy about the extreme measures the Free Worlds are taking to win this war."
@@ -578,7 +579,7 @@ mission "FWC Diplomacy 1C"
 				launch
 	on visit
 		dialog `You land on <planet>, but you realize that Alondo and Katya are on one of your escorts that hasn't entered the system yet. Better depart and wait for it to arrive.`
-	
+
 	npc
 		government "Escort"
 		personality timid escort
@@ -603,7 +604,7 @@ mission "FWC Diplomacy 1C"
 			variant
 				"Cruiser (Mark II)"
 				"Combat Drone" 4
-	
+
 	npc
 		personality staying heroic
 		system "Denebola"
@@ -636,7 +637,7 @@ mission "FWC Checkmate 1"
 		has "FWC Diplomacy 1C: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		event "fwc defend cebalrai"
 		conversation
@@ -649,7 +650,7 @@ mission "FWC Checkmate 1"
 			`	He is interrupted by one of Tomek's men running into the room. "Sir, we have a major Navy fleet incoming. We need all ships in the air immediately to repulse them. Reinforcements are on their way, but they may not get here for a while."`
 			`	Tomek says, "So, it begins. Captain <last>, get back to your ship and aid in the defense."`
 				launch
-	
+
 	npc
 		government "Free Worlds"
 		personality heroic escort
@@ -673,7 +674,7 @@ mission "FWC Checkmate 1"
 			variant
 				"Osprey"
 				"Argosy (Blaster)" 2
-	
+
 	npc
 		personality heroic waiting
 		government "Free Worlds"
@@ -687,7 +688,7 @@ mission "FWC Checkmate 1"
 			variant
 				"Dreadnought"
 				"Falcon (Laser)"
-	
+
 	npc evade
 		personality staying heroic
 		government "Republic"
@@ -699,7 +700,7 @@ mission "FWC Checkmate 1"
 				"Frigate (Mark II)"
 				"Gunboat (Mark II)" 2
 				"Rainmaker (Mark II)" 2
-	
+
 	npc evade
 		personality heroic
 		government "Republic"
@@ -719,7 +720,7 @@ mission "FWC Checkmate 1"
 			variant
 				"Cruiser (Mark II)"
 				"Combat Drone" 4
-	
+
 	npc evade
 		personality heroic
 		government "Republic"
@@ -739,7 +740,7 @@ mission "FWC Checkmate 1"
 			variant
 				"Cruiser (Mark II)"
 				"Combat Drone" 4
-	
+
 	npc evade
 		personality heroic
 		government "Republic"
@@ -759,7 +760,7 @@ mission "FWC Checkmate 1"
 			variant
 				"Cruiser (Mark II)"
 				"Combat Drone" 4
-	
+
 	npc
 		personality heroic
 		system Rastaban
@@ -779,7 +780,7 @@ mission "FWC Checkmate 1"
 			variant
 				"Dreadnought"
 				"Falcon (Plasma)"
-	
+
 	npc
 		personality heroic
 		system Alniyat
@@ -807,7 +808,7 @@ mission "FWC Checkmate 1"
 			variant
 				"Dreadnought"
 				"Osprey (Missile)"
-	
+
 	on visit
 		dialog `You've landed on <planet>, but there are still Navy ships circling overhead. You should take off and help finish them off.`
 	on complete
@@ -818,7 +819,7 @@ mission "FWC Checkmate 1"
 		conversation
 			`Tomek and Alondo meet you when you land. Tomek says, "Good work aiding in the defense. Now we need to move before the Navy has time to regroup. And the Senate has decided that you will be in charge of the fleet that makes our counterattack."`
 			`	Alondo says, "They have also approved a salary increase for you, to seventeen thousand credits per diem. I know that's probably still not enough, but we are running a bit low on cash."`
-			`	"One other thing," says Tomek. "I don't know how you'll feel about this, but I received word from Solace that they have nukes for sale if you want any. I'd advise against it, but it's up to you. Also, since you will be the flagship of our assault, you should make any improvements you feel are necessary to your ship. Then meet us back here, in the spaceport. Of course, if you're ready to go immediately that's fine, too."`
+			`	"One other thing," says Tomek. "I don't know how you'll feel about this, but I received word from Solace that they have nukes for sale if you want any. I'd advise against it, but it's up to you. Also, since you will be the flagship of our assault, you should make any improvements you feel are necessary to your ship. Then meet us back here, in the spaceport. Make sure you have a bunk free. Of course, if you're ready to go immediately that's fine, too."`
 
 
 
@@ -830,7 +831,7 @@ mission "FWC Checkmate 1: Equipment"
 	destination Solace
 	to offer
 		has "FWC Checkmate 1: done"
-	
+
 	to fail
 		has "FWC Checkmate 1B: offered"
 
@@ -839,14 +840,14 @@ mission "FWC Checkmate 1: Equipment"
 mission "FWC Checkmate 1: Equipment 2"
 	landing
 	name "Upgrade Your Ship"
-	description "Make any further upgrades to your ship that you consider necessary. Then meet Tomek and the others in the spaceport on Tundra."
+	description "Make any further upgrades to your ship that you consider necessary. Then meet Tomek and the others in the spaceport on Tundra with a bunk free."
 	source Solace
 	destination Tundra
 	to offer
 		has "FWC Checkmate 1: Equipment: done"
-	
+
 	to fail
-		has "FWC Checkmate 1B: offered"
+		has "FWC Checkmate 1B: active"
 
 
 
@@ -860,11 +861,10 @@ mission "FWC Checkmate 1B"
 	to offer
 		has "FWC Checkmate 1: done"
 	passengers 1
-	blocked "You have returned to <origin>, but you do not have a bunk free for Katya. You should return here once you have a bunk free."
-	reminder ""
+	blocked "You have returned to <origin>, but you do not have a bunk free. You should return here once you have a bunk free."
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		event "fwc attack menkent"
 		conversation
@@ -877,7 +877,7 @@ mission "FWC Checkmate 1B"
 			label ready
 			`	Tomek tells the Wolf Pack captain, "Okay, we're ready to go. Launch immediately, and Captain <last> will follow behind you. <first>, Katya has asked to travel with you; she wants to get back into the action, and I thought she might have the best chance of anyone at dealing with the folks on the ground on <planet>. Once again, you'll need to drive off any Navy ships before landing there. Good luck."`
 				accept
-	
+
 	on visit
 		dialog `You've landed on <planet>, but there are still Navy ships circling overhead. You should take off and help finish them off.`
 	on complete
@@ -904,7 +904,7 @@ mission "FWC Checkmate 1B"
 			variant
 				"Dreadnought"
 				"Osprey (Missile)"
-	
+
 	npc
 		personality staying heroic uninterested disables
 		government "Free Worlds"
@@ -913,7 +913,7 @@ mission "FWC Checkmate 1B"
 		ship "Clipper (Nuclear)" "F.S. Pestilence"
 		ship "Clipper (Nuclear)" "F.S. Disease"
 		ship "Clipper (Nuclear)" "F.S. Famine"
-	
+
 	npc evade
 		personality heroic staying
 		government "Republic"
@@ -933,7 +933,7 @@ mission "FWC Checkmate 1B"
 			variant
 				"Cruiser (Mark II)"
 				"Combat Drone" 4
-	
+
 	npc
 		personality derelict
 		government "Republic"
@@ -970,7 +970,7 @@ mission "FWC Checkmate 1C"
 	passengers 1
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		event "fwc attack vega"
 		conversation
@@ -983,7 +983,7 @@ mission "FWC Checkmate 1C"
 			``
 			`[Take good care of this fleet, because it will have to last you for the rest of this campaign: if ships are disabled, board them to "repair" them once the battle is over. And, when jumping into battle, remember that you can hold down the jump key to get all your ships ready to jump simultaneously, so no single ship enters the system first and bears the brunt of the enemy fire.]`
 				accept
-	
+
 	on visit
 		dialog `You land on <planet>, but you realize that Katya is on one of your escorts that hasn't entered the system yet. Better depart and wait for it to arrive.`
 	on complete
@@ -1002,7 +1002,7 @@ mission "FWC Checkmate Escorts"
 		has "FWC Checkmate 1B: done"
 	to fail
 		has "FWC Pug 4: done"
-	
+
 	npc kill
 		government "Free Worlds"
 		personality heroic escort disables
@@ -1040,13 +1040,14 @@ mission "FWC Checkmate Escorts"
 mission "FWC Pug 1"
 	name "Defend <planet>"
 	description "<planet> is under attack by ships of an unknown type. Drive them off, and then return to the planet to figure out what to do next."
-	reminder ""
+	reminder "Visit the <origin> spaceport when you are ready for the attack on Earth."
+	"reminder name" "Attack Earth"
 	source "Silver"
 	to offer
 		has "FWC Checkmate 1C: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		event "fwc pug invasion"
 		conversation
@@ -1058,25 +1059,25 @@ mission "FWC Pug 1"
 					goto around
 				`	"Are you sure the signal has been cut, and not just jammed?"`
 					goto jam
-			
+
 			label around
 			`	"Only if you want to communicate at the speed of light," says the technician, "and in that case you'd need to wait a few years to get a message out to Tomek. So no, there is not any way around the relays. They're essential to the galactic communications network, which is why even at the worst parts of this war we've never seriously considered destroying them."`
 				goto attack
-			
+
 			label jam
 			`	"I don't know of any technology that could jam them," says the technician. "It's possible, but I think the more likely explanation is that they've been destroyed. Which is crazy, because the entire galactic communications network depends on them. Even at the worst parts of this war we've never seriously considered destroying them."`
 				goto attack
-			
+
 			label attack
 			`	Just then, another militia officer runs into the room. "We're under attack!" he says. "We need every ship in our fleet in orbit, right now!"`
 			choice
 				`	"Who is attacking us? The Navy?"`
 				`	"Have the Wolf Pack reinforcements arrived yet?"`
 					goto reinforcements
-			
+
 			`	"No," he says. "I've never seen ships like these before in my life. The Wolf Pack reinforcements just arrived in orbit, and a second later, these ships appeared and started slicing them to ribbons. If you don't get your fleet up there, there won't be anything left of them."`
 				goto end
-			
+
 			label reinforcements
 			`	"Yes," he says, "and a second after they arrived, this other fleet of ships appeared, unlike any ships I've ever seen before. They're tearing the Wolf Pack fleet to ribbons. If you don't get up there immediately, none of them will be left alive."`
 			label end
@@ -1084,7 +1085,7 @@ mission "FWC Pug 1"
 				launch
 	on visit
 		dialog `You've landed on <planet>, but there are still alien ships circling overhead. You should take off and help finish them off.`
-	
+
 	npc
 		personality waiting heroic
 		government "Free Worlds"
@@ -1111,7 +1112,7 @@ mission "FWC Pug 1"
 				"Argosy (Laser)"
 				"Argosy (Missile)"
 				"Argosy (Turret)"
-	
+
 	npc evade
 		personality staying disables heroic
 		government Pug
@@ -1126,7 +1127,7 @@ mission "FWC Pug 1"
 			variant
 				"Pug Enfolta"
 				"Pug Zibruka" 2
-	
+
 	npc evade
 		personality entering disables heroic
 		government Pug
@@ -1141,7 +1142,7 @@ mission "FWC Pug 1"
 			variant
 				"Pug Enfolta"
 				"Pug Zibruka" 2
-	
+
 	npc evade
 		personality disables heroic
 		government Pug
@@ -1170,7 +1171,7 @@ mission "FWC Pug 1B"
 		has "FWC Pug 1: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		log "The moment the nuclear-armed Wolf Pack ships arrived in-system to prepare for the assault on Earth, a fleet of alien ships appeared and attacked them. In addition, the aliens somehow cut off the Vega system from the rest of human space."
 		event "fwc pug peaceful"
@@ -1181,15 +1182,15 @@ mission "FWC Pug 1B"
 					goto possible
 				`	"Do we have any idea who these aliens are?"`
 					goto aliens
-			
+
 			label possible
 			`	"I have no idea," she says, "but the aliens must have the ability to collapse hyperspace links. That's why our communications were cut. It wasn't the relays that were destroyed, it was the hyperspace pathways themselves. And meanwhile, some new links have appeared, to here." She points on your map to a star that, until now, had been completely inaccessible via hyperspace. "Deneb. That must be where the aliens came from."`
 				goto next
-			
+
 			label aliens
 			`	"We have no idea," she says. "But, they appear to have the ability to destroy hyperspace links. That's why our communications went dead; it wasn't the relays we lost, it was the pathways themselves. And, they are apparently able to create new links as well." She points to a galactic map that she had been examining when you came in; several links have been scribbled out and new ones have been drawn in. "This is the star we call Deneb," she says, pointing to a star that, until now, had been inaccessible via hyperspace. "This must be where they came from."`
 				goto next
-			
+
 			label next
 			`	"What do we do now?" you ask.`
 			`	"Well," she says, "to start out with, we need more information. I'm hoping you can somehow get past the aliens and land on <planet>, and see if they were attacked too and if so, whether anyone is still alive there. I'll stay here with the rest of the Wolf Pack in case we need to repel another attack."`
@@ -1207,7 +1208,7 @@ mission "FWC Pug 2"
 		has "FWC Pug 1B: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		log "Found out that the aliens who attacked the Wolf Pack fleet call themselves the Pug. After destroying that fleet, the aliens have not attacked anyone else except a few merchants who tried to resist them. They came from a nearby star system that did not previously have any hyperspace connections to human space, and seem intent on controlling and perhaps enslaving the local human population."
 		conversation
@@ -1217,7 +1218,7 @@ mission "FWC Pug 2"
 				`	(Stay around and talk to him.)`
 					goto board
 				`	(Take off before I draw the aliens' attention.)`
-			
+
 			`	You start to get ready to take off, but he gestures urgently to you. Reluctantly, you decide to wait and hear what he has to say.`
 			label board
 			`	You open your ship's hatch and allow him to come on board. "What's going on here?" you ask. "Who are these aliens?"`
@@ -1229,7 +1230,7 @@ mission "FWC Pug 2"
 					goto intentions
 				`	"Did they explain why they cut you off from the rest of the galaxy?"`
 					goto cut
-			
+
 			label resist
 			`	"A few. Their ships aren't invulnerable; a merchant in an Argosy managed to take out one of their smaller ships when it was landed with its shields down, before they blew his ship out of the air in retaliation. And those staffs they're carrying shoot some kind of stun ray, but if you cut them, they bleed, same as any other creature." He pauses, then taps the knife that is holstered at his belt and says, "Except, they bleed blue. Pale milky blue."`
 			choice
@@ -1237,7 +1238,7 @@ mission "FWC Pug 2"
 					goto intentions2
 				`	"Did they explain why they cut you off from the rest of the galaxy?"`
 					goto cut2
-			
+
 			label intentions
 			`	"Well, they want our resources, of course. And, they say they have come to bring a new era of peace and an end to all violence and conflict. I don't buy it, though; they saw that humanity was too divided to resist them, and they seized the opportunity to invade and plunder us. It's that simple."`
 			choice
@@ -1245,7 +1246,7 @@ mission "FWC Pug 2"
 					goto resist2
 				`	"Did they explain why they cut you off from the rest of the galaxy?"`
 					goto cut2
-			
+
 			label cut
 			`	"I'd think that would be obvious. With the hyperspace links cut, there's no way for anyone from outside to assist us. And they struck at a part of human space without much in the way of militias or bounty hunters or Navy protection. And the few half-decent warships that happened to be in system when they attacked have already been destroyed trying to fight them."`
 			choice
@@ -1253,19 +1254,19 @@ mission "FWC Pug 2"
 					goto resist2
 				`	"What do you think their intentions are?"`
 					goto intentions2
-			
+
 			label resist2
 			`	"A few. Their ships aren't invulnerable; a merchant in an Argosy managed to take out one of their smaller ships when it was landed with its shields down, before they blew his ship out of the air in retaliation. And those staffs they're carrying shoot some kind of stun ray, but if you cut them, they bleed, same as any other creature." He pauses, then taps the knife that is holstered at his belt and says, "Except, they bleed blue. Pale milky blue."`
 				goto end
-			
+
 			label intentions2
 			`	"Well, they want our resources, of course. And, they say they have come to bring a new era of peace and an end to all violence and conflict. I don't buy it, though; they saw that humanity was too divided to resist them, and they seized the opportunity to invade and plunder us. It's that simple."`
 				goto end
-			
+
 			label cut2
 			`	"I'd think that would be obvious. With the hyperspace links cut, there's no way for anyone from outside to assist us. And they struck at a part of human space without much in the way of militias or bounty hunters or Navy protection. And the few half-decent warships that happened to be in system when they attacked have already been destroyed trying to fight them."`
 				goto end
-			
+
 			label end
 			`	You thank him for the information, and prepare to return to the <system> system to talk with Katya. Perhaps the fact that the aliens are no longer attacking you means you can negotiate some sort of truce.`
 				accept
@@ -1283,10 +1284,11 @@ mission "FWC Pug 2B"
 		has "FWC Pug 2: done"
 	passengers 1
 	blocked "You need to have a bunk free for Katya to continue with the next mission. Complete or abort whatever mission is using up all your passenger space, then return here to <origin>."
-	reminder ""
+	reminder "Return to <origin> with a bunk free for Katya."
+	"reminder name" "Assist the Free Worlds"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		conversation
 			`You report to Katya that the alien ships did not attack you on your trip to Shiver and back, and that the locals there seem to have consented to be governed by the aliens in exchange for peace. "We haven't had any further attacks here," she says. "Do you think it's safe to try to visit the alien home world?"`
@@ -1295,15 +1297,15 @@ mission "FWC Pug 2B"
 					goto yes
 				`	"No, but I do want to get answers from them, and that may be the only way."`
 					goto no
-			
+
 			label yes
 			`	"I'm not so sure," she says. "After all, they did attack us once before. And from what I hear from the Wolf Pack captains, the aliens were the ones who fired first. On the other hand, I don't think we have much choice, unless we want to settle down and spend the rest of our lives as alien vassals, cut off from all our friends in the rest of the galaxy."`
 				goto end
-			
+
 			label no
 			`	"Agreed," she says. "They may choose to destroy us, but it's not like we have any other options. I don't particularly want to settle down and spend the rest of our lives as alien vassals, cut off from all our friends in the rest of the galaxy."`
 				goto end
-			
+
 			label end
 			`	Katya boards your ship, and you get ready for a diplomatic visit to the alien homeworld.`
 				accept
@@ -1318,7 +1320,7 @@ mission "FWC Pug 2B: Pugglequat"
 	to offer
 		has "FWC Pug 2B: active"
 		not "FWC Pug 2C: done"
-	
+
 	on offer
 		conversation
 			`This planet is clearly one of the native Pug worlds, and not a human world that has been occupied. The architecture is entirely alien, and you see no human ships or people here, only the aliens. But, it appears to be mostly a world for mining and factories; all the aliens are busy with their work, and none seem to speak your language or have any interest in talking with you; instead they gesture towards the sky, perhaps as a way of indicating that you should visit the other Pug planet in this system.`
@@ -1337,7 +1339,7 @@ mission "FWC Pug 2C"
 	passengers 1
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		log `Visited the homeworld of the Pug, the aliens who have taken over this region of space. They claim that when the Free Worlds fleet was threatening to invade Earth, they had no choice but to interfere to prevent humanity from destroying itself. They say that their plan is to slowly bring more and more human worlds under their "protection," but what they are talking about sounds more like slavery.`
 		log "Factions" "Pug" `The Pug are aliens with barrel-shaped bodies, spindly legs, and milky blue blood. They claim to have intervened in the human civil war purely for the sake of preventing more bloodshed and helping humans to live together in peace.`
@@ -1352,10 +1354,10 @@ mission "FWC Pug 2C"
 				`	"If you wish us no harm, why did you slaughter our fleet?"`
 				`	"You have no business invading our space and interfering in our affairs, regardless of your intentions."`
 					goto interfere
-		
+
 			`	"The fleet that was carrying nuclear weapons, weapons of genocide? They chose violence, and so they perished by violence. That is justice."`
 			`	Katya says, "I still don't understand what makes you think you have the right to interfere in human affairs."`
-		
+
 			label interfere
 			`	"'Interfere'?" says the alien. "We have 'interfered' many times before, and always you have benefited. If you do not believe us, ask those who live in the place you call the Deep. We helped them defeat the twisted half-human beings that you created in your foolish attempts to improve your race's genetic code. We have helped keep those creatures in check in the centuries since then. And we have helped in many other ways."`
 			choice
@@ -1377,15 +1379,15 @@ mission "FWC Pug 2C"
 					goto no
 				`	"Very well, we pledge our loyalty."`
 					goto yes
-			
+
 			label no
 			`	"Very well, if you are not yet ready to consent to be governed by us, we will give you more time," says the alien. "In the meantime, please do not attack our ships, or we will be forced to destroy you. Which we would regret deeply." It makes an odd gesture similar to a bow, and walks off.`
 				goto end
-			
+
 			label yes
 			`	"I am pleased to hear that," it says. "In time you will come to be thankful that you were present at the beginning of this new era of peace and prosperity for your species. And do not fear for your friends in other parts of human space who are, for a time, cut off from you. You will be reunited soon, under our protection." It makes an odd gesture similar to a bow, and walks off.`
 				goto end
-			
+
 			label end
 			`	"I don't like this at all," says Katya. "Let's head to <planet> and see if any of our equipment is left there from back when it was part of the front in the war against the Republic. Maybe we can find something useful there."`
 				accept
@@ -1407,7 +1409,7 @@ mission "FWC Pug 2D"
 	passengers 1
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		event "fwc navy retakes cebalrai"
 		conversation
@@ -1421,7 +1423,7 @@ mission "FWC Pug 2D"
 				`	"Sounds risky, but let's give it a try!"`
 					accept
 				`	"Um, do we really want to risk getting the aliens mad at us?"`
-			
+
 			`	"I don't think we have any other choice," she says. "Our friends out there need to know what is happening here. And maybe this, at last, will give the Navy a reason to stop fighting us and to begin working together for peace." Reluctantly, you agree.`
 				accept
 	on visit
@@ -1441,7 +1443,7 @@ mission "FWC Pug 3"
 	passengers 1
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		log "Escaped from the territory captured by the Pug by using a jump drive. Found out that Freya has been captured by the Navy while she was trying to figure out the reason for the hyperspace links disappearing. The Navy thinks that the Free Worlds are behind the hyperspace disruptions. But, making peace with the Navy may be the only way to defeat the Pug."
 		event "fwc peace with the navy"
@@ -1455,34 +1457,34 @@ mission "FWC Pug 3"
 					goto navy
 				`	"We should find a way to restore those hyperspace links."`
 					goto links
-			
+
 			label navy
 			`	Alondo says, "If they believe your story about an alien invasion, that might work. After all, if humanity is threatened by aliens, surely that takes precedence over fighting us. Only trouble is, most of the Republic seems to think that when those systems disappeared, it was some new weapon the Free Worlds had discovered. They're blaming us for it. They just captured Cebalrai and Menkent back from us, and captured Freya in the process."`
 			`	"Freya?" asks Katya. "How did they manage to capture her?"`
 			`	"She was on <planet>," he says, "setting up something she called a 'graviton detector' to analyze the collapsed hyperspace link. When the Navy arrived, we told her to get out of there, but she had just had a breakthrough in her research, and all she said was, 'To hell with your war, this is more important.'" If she's still there, she may be our best hope for figuring this out.`
 				goto next
-			
+
 			label links
 			`	Alondo says, "That's what Freya was working on. As soon as your fleet disappeared, she began investigating, and she went to <planet> to set up something she called a 'graviton detector' pointed towards Vega. Right before that system was taken, she sent us a message that she had found some sort of residual trace of the link, maybe a way to reopen it."`
 			`	"Wait," says Katya, "what do you mean, 'right before the system was taken'? By whom?"`
 			`	"The Navy," says Alondo. "They think the Free Worlds are behind the disappearance of those systems. And with your fleet gone, we didn't have enough ships left to resist them. Freya could have evacuated, but she stayed behind to finish her research. I believe her exact words were, 'To hell with your war, this is more important.'" If she's still there, she may be our best hope for figuring this out.`
 				goto next
-			
+
 			label next
 			choice
 				`	"Do you think the Navy is letting her continue her research?"`
 					goto research
 				`	"Can you contact the Navy and ask them for a ceasefire?"`
 					goto ceasefire
-			
+
 			label research
 			`	"Or maybe interrogating her," says Alondo, "in which case they've at least discovered that we're as confused as they are about the hyperspace links being cut. I think whatever we do next, we'll need Freya, and we'll need the Navy. I'll contact them and ask them not to fire on your ship. But I can't guarantee they'll let you leave once you're in their control."`
 				goto end
-			
+
 			label ceasefire
 			`	"I'll contact the Navy and tell them you're coming to negotiate, and to please not fire on your ship. That's the best I can do," says Alondo.`
 				goto end
-			
+
 			label end
 			`	You and Katya return to your ship and prepare to make a visit to <planet>. Hopefully Freya will still be there, and the Navy will let you talk to her.`
 				accept
@@ -1503,7 +1505,7 @@ mission "FWC Pug 3A"
 	passengers 1
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		log "Convinced the Navy that the disappearing hyperspace links really are an alien attack and not some sort of Free Worlds super-weapon. Freya thinks that she might be able to undo the hyperspace disruption and allow the Navy to enter the captured territory and begin to drive the Pug back."
 		conversation
@@ -1532,10 +1534,10 @@ mission "FWC Pug 3A"
 				`	"Are you working for the Navy now?"`
 				`	"We heard you might have a way to reopen the hyperspace links."`
 					goto reopen
-			
+
 			`	"Well," she says, "technically I'm a prisoner. But they're helping me with my research."`
 			`	Katya asks, "Have you figured out how to restore the hyperspace links?"`
-			
+
 			label reopen
 			`	"No," says Freya, "but I at least discovered it might be possible. The links aren't severed completely, you see. There's some sort of distortion signal, actively interfering with them. If we can eliminate the interference, the links might come back. But the interference is coming from the other end."`
 			`	Danforth says, "Captain <last>, we will release Miss Winters to travel with you, provided that Councilor Reynolds remains here in her place. If you succeed in restoring a hyperspace link to the disconnected systems, we will release both of them. Is that an acceptable deal?"`
@@ -1543,7 +1545,7 @@ mission "FWC Pug 3A"
 				`	"Okay, we will agree to that."`
 					goto end
 				`	"What if Freya can't restore the link?"`
-			
+
 			`	"Then Councilor Reynolds will remain here as our prisoner," he says.`
 			`	"Go, <first>," says Katya. "It's our best chance."`
 			label end
@@ -1565,7 +1567,7 @@ mission "FWC Pug 3B"
 		has "FWC Pug 3A: done"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		event "fwc defend oblivion"
 		conversation
@@ -1575,7 +1577,7 @@ mission "FWC Pug 3B"
 				`	"I'll do my best."`
 					goto end
 				`	"You aren't afraid that their ground troops will attack you?"`
-		
+
 			`	"We can handle them," says one of the men. "As far as we know the only weapon they have is those stun sticks. Hardly a match for real bullets. Their ships are a much bigger threat."`
 			label end
 			branch alone
@@ -1587,7 +1589,7 @@ mission "FWC Pug 3B"
 				launch
 	on visit
 		dialog `You've landed on <planet>, but there are still Pug ships circling overhead. You should take off and help finish them off.`
-	
+
 	npc
 		government "Free Worlds"
 		personality heroic escort
@@ -1601,7 +1603,7 @@ mission "FWC Pug 3B"
 				"Argosy (Blaster)"
 				"Argosy (Laser)"
 				"Argosy (Turret)"
-	
+
 	npc disable
 		personality entering disables heroic
 		government Pug
@@ -1634,17 +1636,18 @@ mission "FWC Pug 3C"
 	passengers 1
 	cargo "graviton reflector" 10
 	blocked `As you are landing, Freya contacts you and says, "You're going to need ten tons of cargo space for this next mission, and a bunk for me, as well." That means you have to free up <capacity>.`
-	reminder ""
+	reminder "Return to <origin> with <capacity>."
+	"reminder name" "Assist the Free Worlds"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		conversation
 			`You land near the alien facility, and Freya meets you outside, with a large piece of alien machinery loaded onto a flatbed truck. "I hope you have room for this in your cargo hold," she says. You notice that the ground no longer seems to be rocking irregularly like before, but you still feel slightly dizzy, like the horizon will not quite stay level.`
 			choice
 				`	"What did you figure out?"`
 				`	"Is the link restored yet?"`
-			
+
 			`	She says, "I couldn't figure out exactly how this technology works, but it's some sort of graviton transmitter. I was able to switch it from sending a chaotic signal, to a coherent one. In theory, that will slowly strengthen the link. But it could take years for it to reopen, and we probably only have a few days before the Pug learn what happened here and overrun this system. So, we need to go back to <planet>, the other end of the link, and set up this thing. I think it's some sort of graviton reflector." She points to the alien equipment on the truck. "With it in place, we can set up a harmonic resonance between this star system and <system>, and in theory the link will regenerate much more quickly."`
 			choice
 				`	"Okay, let's give it a try!"`
@@ -1669,7 +1672,7 @@ mission "FWC Pug 3D"
 	passengers 1
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		log "Succeeded in restoring the hyperspace link to the Rasalhague system. With the Navy's help, it might now be possible to turn the tide against the Pug."
 		event "fwc battle for rasalhague"
@@ -1680,7 +1683,7 @@ mission "FWC Pug 3D"
 				accept
 	on visit
 		dialog `You've landed on <planet>, but there are still Pug ships circling overhead. You should take off and help finish them off.`
-	
+
 	npc evade
 		personality disables heroic staying
 		government Pug
@@ -1707,7 +1710,7 @@ mission "FWC Pug 3D: Reinforcements"
 		has "FWC Pug 3C: done"
 	to fail
 		has "FWC Pug 4: done"
-	
+
 	npc kill
 		government "Navy (Oathkeeper)"
 		personality heroic waiting
@@ -1787,17 +1790,17 @@ mission "FWC Pug 4"
 	passengers 1
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		conversation
 			`Your fleet lands on <planet>, and to your surprise the locals say that soon before your fleet arrived, all the Pug who were present on the planet departed; clearly they expected your arrival and had no desire to become your prisoners. You only have a few hours to take stock of the situation before the Navy informs you that they have detected another Pug fleet incoming...`
 				launch
-	
+
 	on visit
 		dialog `You've landed on <planet>, but there are still Pug ships circling overhead. You should take off and help finish them off.`
 	on complete
 		event "fwc liberation of rasalhague"
-	
+
 	npc disable
 		personality disables heroic entering
 		government Pug
@@ -1813,7 +1816,7 @@ mission "FWC Pug 4"
 			variant
 				"Pug Enfolta"
 				"Pug Zibruka" 2
-	
+
 	npc disable
 		personality disables heroic
 		government Pug
@@ -1829,7 +1832,7 @@ mission "FWC Pug 4"
 			variant
 				"Pug Enfolta"
 				"Pug Zibruka" 2
-	
+
 	npc disable
 		personality disables heroic
 		government Pug
@@ -1840,7 +1843,7 @@ mission "FWC Pug 4"
 				"Pug Maboro"
 				"Pug Enfolta"
 				"Pug Zibruka" 2
-	
+
 	npc disable
 		personality disables heroic
 		government Pug
@@ -1871,7 +1874,7 @@ mission "FWC Pug 4A"
 	passengers 1
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		log "Drove off another Pug attack. Fighting side by side together is beginning to build some camaraderie between the Free Worlds and the Navy, even though they were enemies so recently."
 		conversation
@@ -1881,15 +1884,15 @@ mission "FWC Pug 4A"
 					goto negative
 				`	"I don't think we could have won that battle without the Navy's help. Perhaps we were wrong to think we had no need for the Republic at all."`
 					goto positive
-			
+
 			label negative
 			`	"Indeed," she says. "Still, it will be hard going back to fighting them once all this is over."`
 				goto plan
-			
+
 			label positive
 			`	"You might be right," she says. "I wonder if instead of aiming for complete independence from the Republic, all along we should have tried for something closer to what the Syndicate has: relative autonomy, but within the framework of the Republic."`
 				goto plan
-			
+
 			label plan
 			`	You meet up with Danforth, and he says, "Well, we have a beachhead now, but it's a fragile one. Miss Winters, do you think you can open up more of the hyperspace links?"`
 			`	Freya says, "Sure, if we retrieve the equipment from Tundra. But, the transmitter station wasn't exactly portable, so if we want to open up other systems not linked to this one, we'll have to find transmitters already installed there, too."`
@@ -1901,7 +1904,7 @@ mission "FWC Pug 4A"
 					goto defend
 				`	"Shouldn't we just attack the Pug homeworld while we have such a big fleet here?"`
 					goto attack
-			
+
 			label defend
 			`	"Don't worry," he says, "Navy reinforcements are arriving constantly. Soon our fleet here will be twice as strong as the one we committed to yesterday's attack." Reluctantly, you agree to trust the defenses to him while you bring Freya back into Free space to help open more of the hyperlinks.`
 				accept
@@ -1924,10 +1927,11 @@ mission "FWC Pug 4B"
 	cargo "graviton reflector" 10
 	passengers 1
 	blocked `When you land on <origin>, Freya says, "Captain, it looks like you're going to need <capacity> to continue with this mission." You should free up more space, then return here.`
-	reminder ""
+	reminder "Return to <origin> with <capacity>."
+	"reminder name" "Assist the Free Worlds"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		conversation
 			`You land on <origin> and quickly begin packing up the alien equipment that you left here earlier. Quite a few of the locals are watching you from a distance, but they seem friendly despite the fact that their world was so recently occupied by the Free Worlds against their will. Clearly your success in opening a path for the Navy to enter the disconnected region of space has become known.`
@@ -1942,7 +1946,7 @@ mission "FWC Pug 4B"
 				`	"Our mission is urgent. We should just continue to Arabia."`
 				`	"Okay, let's take a detour to talk with the Quarg."`
 					goto detour
-			
+
 			`	"Well," she says, "you're the captain, I'll leave that choice up to you."`
 				accept
 			label detour
@@ -1963,7 +1967,7 @@ mission "FWC Pug 4B: Quarg"
 		has "FWC Pug 4: done"
 	to fail
 		has "FWC Pug 5: done"
-	
+
 	on complete
 		log "Learned from the Quarg that they have long been aware of the presence of the Pug in the Deneb system. Apparently the Pug are from another galaxy and possess such advanced technology that even the Quarg do not dare to interfere with them."
 		log "However, the Pug are known to treat warfare like a game, intentionally using weaker technology when fighting less advanced species in order to give them a fair chance at winning the battle. So, fighting them will not be a lost cause, but the Quarg are unwilling to provide any assistance."
@@ -1976,10 +1980,10 @@ mission "FWC Pug 4B: Quarg"
 				`	"Can you help us to fight the Pug?"`
 				`	"Can you give us information about the Pug?"`
 					goto info
-			
+
 			`	"No," it says. "Long ago we tried to resist the Pug. In retribution, they broke one of our rings." It points out the window of the station at the half-finished ringworld. "This ring is half complete, and it has taken a thousand of your years to build. The rings are our most precious creations, nearly impossible to destroy, but the Pug know how to twist and cut the fabric of space itself."`
 			`	"So you've encountered the Pug before?" asks Freya. "You know about them?"`
-			
+
 			label info
 			`	"The Pug have meddled with the affairs of many species in this galaxy," it says, "but they are not native to it. They came here through artificial wormholes: a technology that not even the Drak possess. Their actions are unpredictable. They are either entirely illogical, or operating on a logic so far above ours that it appears as nonsense to us. They claim it is the latter: that they operate on some special knowledge of time and future."`
 			choice
@@ -1987,17 +1991,17 @@ mission "FWC Pug 4B: Quarg"
 					goto defeat
 				`	"Do you think the Drak would join us in fighting them?"`
 					goto drak
-			
+
 			label defeat
 			`	"Yes," it says. "In battle the Pug always respond with just enough force that their opponent has a fair chance at victory."`
 			`	Freya is confused. "What do you mean?" she says.`
 				goto balance
-			
+
 			label drak
 			`	"No," it says. "The Drak do not interfere in a war unless their rules are broken. And, it would not help you anyway; the Pug always adjust the strength of their fleet to give their opponent what they consider to be fair odds."`
 			`	"Wait," says Freya, "you're saying they would intentionally attack us with a weaker force instead of using all their strength and guaranteeing victory?"`
 				goto balance
-			
+
 			label balance
 			`	"War is a game to the Pug," the Quarg says. "They are a strange species. Even if they start a war, their goal may not be to win it, but to lose in a certain way. We have seen them lose battles against species far less advanced than your own, even though they had weapons that would have guaranteed them victory. If they want war, you must play their game, and if you play their game, they may allow you to win."`
 			`	"That makes no sense," says Freya. "They would die for the sake of a game?"`
@@ -2021,20 +2025,20 @@ mission "FWC Pug 4C"
 	passengers 1
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		event "fwc reconnect ascella" 0
 		conversation
 			`You help Freya to unload and set up the reflector equipment, then contact the Navy on Oblivion and instruct them to point the transmitter in your direction. A few minutes later Admiral Danforth contacts you. "This link appears to be returning too," he says. "So, let's move on. We're going to make an attack on the <system> system, now, and we would welcome your assistance in this battle." You leave the equipment on <origin> and return to your ship with Freya.`
 				accept
-	
+
 	on visit
 		dialog `You've landed on <planet>, but there are still Pug ships circling overhead. You should take off and help finish them off.`
 	on complete
 		log "Succeeded in restoring a few more hyperspace connections, and in driving back the Pug (with the help of the Navy). But, Freya thinks it is way too coincidental that the aliens have left behind the exact technology needed to fix the hyperspace disruptions; it feels like the Pug are playing a game rather than fighting a serious war."
 		event "fwc reconnect zeta aquilae" 0
 		dialog `After a few minutes of scanning the surface of <planet>, Freya locates another transmitter station that matches the one you found on Oblivion. You contact Admiral Danforth to tell him its location, and he dispatches a crew to take control of it. He also reports to you that once again, apparently all the Pug left the planet during the course of the battle. "A pity," he says. "If we had taken prisoners, maybe we could have gotten some answers from them. Anyway, meet me in the spaceport whenever you're ready to help with our next mission."`
-	
+
 	npc evade
 		personality disables heroic staying
 		government Pug
@@ -2092,8 +2096,6 @@ mission "FWC Pug 5"
 	autosave
 	name "Liberate <system>"
 	description "Some of the Navy ships have been outfitted with jump drives. Travel with them to the <system> system, avoiding the main Pug fleet in their home system, and reclaim control of the planet."
-	blocked ""
-	reminder ""
 	source Rand
 	destination Silver
 	clearance
@@ -2102,7 +2104,7 @@ mission "FWC Pug 5"
 	passengers 1
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		conversation
 			`You find Admiral Danforth supervising the repairs of the damaged Navy ships. "Glad you survived that battle!" he says. "These alien ships are much more advanced than ours, but we outnumber them, so now that we've established a strong beachhead I think we actually have a chance at defeating them. The only problem is, the majority of our fleet is still up north. With the Vega system cut off, our supply lines are having to go all the way around through the Dirt Belt. So I'd like to propose liberating Vega next."`
@@ -2123,12 +2125,12 @@ mission "FWC Pug 5"
 			label free
 			`	"Captain," he says, "the point isn't who deserves more credit. The point is, how do we tell this story in a way that makes people on my side and on yours more willing to make peace with each other? That's all I care about." He wishes you the best of luck in your attack on Vega, and says to contact him as soon as the link is restored and the reinforcements are ready.`
 				accept
-	
+
 	on visit
 		dialog `You've landed on <planet>, but there are still Pug ships circling overhead. You should take off and help finish them off.`
 	on complete
 		event "fwc liberation of vega" 0
-	
+
 	npc
 		government "Navy (Oathkeeper)"
 		personality heroic escort
@@ -2140,7 +2142,7 @@ mission "FWC Pug 5"
 				"Carrier (Jump)"
 				"Combat Drone" 6
 				"Dagger" 8
-	
+
 	npc evade
 		personality disables heroic staying
 		government Pug
@@ -2173,7 +2175,7 @@ mission "FWC Pug 5B"
 	reminder ""
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		log "Drove the Pug out of the Vega system with the help of some Navy ships equipped with jump drives. Once again, the Pug somehow managed to evacuate all their people from the planet before the Navy arrived, as if they were already expecting to lose this system."
 		conversation
@@ -2191,7 +2193,7 @@ mission "FWC Pug 5B"
 				accept
 	on visit
 		dialog `You land on <planet>, but realize that your escort carrying Freya and the graviton reflector hasn't entered the system yet. Better depart and wait for it to arrive.`
-	
+
 	npc
 		government Republic
 		system Sol
@@ -2224,7 +2226,7 @@ mission "FWC Pug 5C"
 	passengers 1
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		event "fwc reconnect vega"
 		conversation
@@ -2234,7 +2236,7 @@ mission "FWC Pug 5C"
 				accept
 	on visit
 		dialog `You land on <planet>, but realize that your escort carrying Freya hasn't entered the system yet. Better depart and wait for it to arrive.`
-	
+
 	npc
 		government Republic
 		system Sol
@@ -2267,13 +2269,13 @@ mission "FWC Pug 6"
 		has "FWC Pug 5C: done"
 	passengers 1
 	blocked "You need at least one bunk free for Freya in order to continue this mission."
-	reminder ""
+	reminder "Return to the <origin> spaceport with a bunk free for Freya."
 	on enter Deneb
 		dialog
 			`You enter the Deneb system expecting a massive Pug battle fleet to be waiting for you. Instead, it is entirely deserted. Also, your sensors are picking up some sort of anomaly outside the orbit of the outermost planet.`
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		log "Preparing for the final assault on the Pug homeworld. There seems to be no other option but to force them to surrender, but with the help of the Navy that no longer seems like an impossible task."
 		event "pug flee"
@@ -2288,7 +2290,7 @@ mission "FWC Pug 6"
 			`	Since Freya seems to want to be alone, you return downstairs, and discover that a sizable Oathkeeper fleet has arrived. In the main vestibule of the spaceport, an Oathkeeper officer is leading a group in qigong meditation. And surprisingly, you spot Admiral Danforth sitting with the Muslim prayer group and chanting in fluent Arabic. Meanwhile, the party outside the pub continues.`
 			`	Eventually morning comes, and you prepare your ship for the assault on the Pug homeworld...`
 				accept
-	
+
 	npc
 		government Republic
 		personality heroic
@@ -2358,7 +2360,7 @@ mission "FWC Pug 6"
 				"Falcon (Heavy)"
 				"Osprey (Laser)"
 				"Argosy (Turret)"
-	
+
 	on visit
 		dialog `You land on <planet>, but realize that your escort carrying Freya hasn't entered the system yet. Better depart and wait for it to arrive.`
 	on complete
@@ -2375,7 +2377,7 @@ mission "FWC Pug 6"
 				`	(Attack them.)`
 				`	(Avoid harming them and land.)`
 					goto avoid
-			
+
 			`	You fire a single shot into the center of the circle, leaving a dark scar on the landing pad and sending a plume of dust and smoke into the air. The children continue their game, as if nothing has happened.`
 			label avoid
 			`	You land your ship near the circle of Pug children. They are bouncing a ball back and forth between them, and studiously ignoring your presence. Aside from the sound of the ball striking the pavement, the entire city is eerily quiet. "This is really weird," says Freya.`
@@ -2384,12 +2386,12 @@ mission "FWC Pug 6"
 					goto city
 				`	(Join the game.)`
 					goto join
-			
+
 			label join
 			`	You step into the circle and make a grab for the ball, but it passes straight through your fingers. Freya reaches out to touch one of the children, and her hand, too, passes through them. "Some sort of holographic projection," she says.`
 			`	The Navy ships are beginning to land and send crew out to explore. You and Freya walk into the city, passing by a pair of adult Pug who sit at a table outside what looks like some sort of cafe, playing a board game with black and white stones on a hexagonal grid. You check and find that they, too, are a holographic illusion.`
 				goto house
-			
+
 			label city
 			`	The Navy ships are beginning to land and send crew out to explore. You and Freya walk into the city. The streets are mostly deserted, but on one of them you pass by a pair of adult Pug who sit at a table outside what looks like some sort of cafe, playing a board game with black and white stones on a hexagonal grid.`
 			choice
@@ -2397,15 +2399,15 @@ mission "FWC Pug 6"
 					goto attack
 				`	(Try to talk to them.)`
 					goto talk
-			
+
 			label attack
 			`	You throw a punch at one of the Pug at the table, but your fist passes right through its head as if nothing is there. Surprised, Freya reaches out to touch the other one, and again her hand passes through them. "Some sort of holographic projection," she says. You continue exploring.`
 				goto house
-			
+
 			label talk
 			`	You try to talk to the Pug, but they, like the children, are ignoring you completely; they do not even seem to be aware of your existence. Finally, Freya reaches out to shake one of them by the shoulder, and her hand passes straight through it. Surprised, she waves her hands back and forth through both of them. "Some sort of holographic projection," she says.`
 				goto house
-			
+
 			label house
 			`	You continue to explore for a while. Aside from the illusions, the city seems to be deserted. "Let's check inside one of the houses," Freya says at last. You climb up the steps to what looks like an apartment building and find that all the doors are unlocked. Inside one of the living spaces, you explore the different rooms and find that the water fixtures and electricity are working, but a thick layer of dust covers everything. Freya, meanwhile, is staring at one of the electrical outlets. "<first>," she says, "do you see anything odd about this?"`
 			choice
@@ -2427,10 +2429,11 @@ mission "FWC End"
 		has "FWC Pug 6: done"
 	passengers 1
 	blocked "You need at least one bunk free for Freya in order to continue this mission."
-	reminder ""
+	reminder "Visit the <origin> spaceport with a bunk free for Freya."
+	"reminder name" "Assist the Free Worlds"
 	on fail
 		dialog phrase "free worlds failed"
-	
+
 	on offer
 		"reputation: Republic" += 20
 		conversation
@@ -2448,7 +2451,7 @@ mission "FWC End"
 			label trial
 			`	"Trust me," he says, "you won't need to worry about that this time around. Having an alien attack so close to Earth be thwarted through the assistance of the Free Worlds has put Parliament in a very... receptive mood. Good luck, Captain <last>, and I hope our paths will cross again."`
 				accept
-	
+
 	on complete
 		log "Parliament has agreed to a peace treaty, because the threat of alien invasion now seems much more pressing than the civil war with the Free Worlds. Whatever the true intention of the Pug was, the result of their interference is that humanity is at peace once more. There has been great loss of life, but nothing compared to what would have happened if the Free Worlds had tried to conquer Earth."
 		log "It may be a while before members of the Free Worlds manage to re-earn the trust of the rest of humanity, however."
